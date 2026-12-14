@@ -8,22 +8,122 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
+  <!-- ==================== 1. شاشة الدخول + LANDING PAGE ==================== -->
+  <div id="auth-screen" class="screen active">
+    <header class="auth-header">
       <div class="brand">
-        <span class="badge">SD</span>
+        <span class="logo">SD</span>
         <div>
           <h1>StuDrive</h1>
-          <p>جامعة الجزائر 3 • دالي إبراهيم وبن عكنون</p>
+          <p>النقل الجامعي التشاركي الذكي — جامعة الجزائر 3</p>
         </div>
       </div>
-      <span class="pill">4 طلبة / مجموعة</span>
+      <span class="pill">دالي إبراهيم • بن عكنون</span>
+    </header>
+
+    <main class="container">
+      <!-- بطاقة تسجيل الدخول أو إنشاء حساب جديد + اختيار الصفة -->
+      <section class="card auth-card">
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" data-mode="login">تسجيل الدخول</button>
+          <button type="button" class="mode-btn" data-mode="register">حساب جديد</button>
+        </div>
+
+        <form id="auth-form">
+          <div class="field">
+            <span class="field-label">اختر صفتك للدخول إلى التطبيق:</span>
+            <div class="role-grid">
+              <button type="button" class="role-option selected" data-role="student">
+                <strong>زبون (طالب)</strong>
+                <small>الانتقال إلى واجهة الزبون</small>
+              </button>
+              <button type="button" class="role-option" data-role="driver">
+                <strong>سائق</strong>
+                <small>الانتقال إلى واجهة السائق</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="field" id="name-field" style="display: none;">
+            <label for="full-name">الاسم الكامل</label>
+            <input type="text" id="full-name" placeholder="مثال: أمين بن علي" />
+          </div>
+
+          <div class="field">
+            <label for="account-input">البريد الإلكتروني أو رقم الهاتف</label>
+            <input type="text" id="account-input" placeholder="student@univ-alger3.dz أو 0550..." required />
+          </div>
+
+          <div class="field">
+            <label for="password-input">كلمة المرور</label>
+            <input type="password" id="password-input" placeholder="••••••••" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary full" id="submit-auth-btn">
+            دخول كزبون إلى التطبيق
+          </button>
+        </form>
+      </section>
+
+      <!-- LANDING PAGE أسفل نموذج التسجيل -->
+      <section class="landing">
+        <div class="card hero-landing">
+          <span class="badge">تعريف بالمنصة</span>
+          <h2>من حيك إلى باب كليتك.. بلا انتظار الكوس وبلا مشي طويل</h2>
+          <p class="lead">
+            <strong>StuDrive</strong> منصة نقل جامعي تشاركي مصممة لطلبة جامعة الجزائر 3 (فرعي دالي إبراهيم وبن عكنون). يجمع التطبيق <strong>4 طلبة من نفس البلدية ونفس الفترة الدراسية</strong> في مجموعة شهرية ثابتة مع سائق موثّق، لتوفير الوقت وتخفيض التكلفة عبر تقسيم الاشتراك والخصومات الذكية، مع نظام التزام صارم يحمي حق الطالب والسائق.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>ماذا يفعل StuDrive؟</h3>
+          <div class="steps-grid">
+            <div class="step-box">
+              <strong>1. تجميع ذكي (4 طلبة)</strong>
+              <p>يجمع 4 طلبة من نفس البلدية ونفس الفرع الجامعي ضمن فترات منفصلة: صباحي (08:00–12:30)، مسائي (12:30–17:00)، أو يوم كامل (08:00–17:00).</p>
+            </div>
+            <div class="step-box">
+              <strong>2. نقطة تجمع قريبة</strong>
+              <p>تحديد نقطة تجمع واضحة على محور قريب لا يتجاوز دقيقتين مشياً لتفادي المشي الطويل وانتظار الحافلات.</p>
+            </div>
+            <div class="step-box">
+              <strong>3. اشتراك مقسّم وخصومات</strong>
+              <p>تقسيم الاشتراك الشهري على 4 طلبة مع خصومات لجلب المستخدمين وتشجيع الالتزام بدون الاعتماد على المجانية.</p>
+            </div>
+            <div class="step-box">
+              <strong>4. التزام ورصيد أمان</strong>
+              <p>عقد واضح للسائق يتضمن رصيد أمان؛ عند التأخر عن الموعد يُخصم 1,000 دج ويُوزّع على الطلبة المتضررين.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>أهم خصائص التطبيق</h3>
+          <ul class="features-list">
+            <li><strong>فصل الفترات الزمنية:</strong> عدم خلط طلبة الصباح والمساء واليوم الكامل لمنع تضارب المواعيد.</li>
+            <li><strong>خيارات المجموعات:</strong> دعم المجموعات المختلطة ومجموعات البنات فقط حسب رغبة الطلبة.</li>
+            <li><strong>خرائط وتحديد الموقع (GPS):</strong> طلب إذن الموقع من الهاتف وتوجيه مباشر عبر خرائط جوجل للوصول للوجهة.</li>
+            <li><strong>مشاركة المسار مع الولي:</strong> إمكانية مشاركة تتبع الرحلة مع الأولياء لزيادة الطمأنينة.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 2. واجهة الزبون (الطالب) ==================== -->
+  <div id="student-screen" class="screen">
+    <header class="app-header">
+      <div>
+        <span class="role-tag">واجهة الزبون</span>
+        <h2 id="student-welcome">مرحباً بك أيها الزبون</h2>
+      </div>
+      <button type="button" class="btn btn-sm btn-ghost logout-btn">تسجيل الخروج</button>
     </header>
 
     <main class="container">
       <section class="card">
-        <h2>إعداد الرحلة والاشتراك</h2>
-        <div class="grid">
+        <h3>إعداد الرحلة والمجموعة (4 طلبة)</h3>
+        <div class="grid-2">
           <div class="field">
             <label for="campus">الفرع الجامعي</label>
             <select id="campus">
@@ -42,235 +142,81 @@
           </div>
         </div>
 
-        <div class="summary">
-          <div><span>المسار والفترة:</span><strong id="routeSummary">باب الزوار ◀ دالي إبراهيم (08:00 - 12:30)</strong></div>
-          <div><span>حصة الطالب (÷ 4):</span><strong id="shareSummary">5,500 دج / شهر</strong></div>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="card-top">
-          <h2>الخريطة وتحديد الموقع والوجهة</h2>
-          <span class="tag-live" id="gpsState">GPS بانتظار الإذن</span>
-        </div>
-
-        <div id="map" class="map-view" aria-label="خريطة المسار والوجهة"></div>
-
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="askGpsBtn">طلب إذن الموقع (GPS)</button>
-          <a class="btn btn-green" id="gmapsLink" href="https://www.google.com/maps/dir/?api=1&destination=36.7538,2.9875&travelmode=driving" target="_blank" rel="noopener noreferrer">الوصول للوجهة في خرائط جوجل</a>
-          <button type="button" class="btn btn-ghost" id="parentShareBtn">مشاركة المسار مع الولي</button>
-        </div>
-
-        <p class="status-line" id="statusMsg">اضغط "طلب إذن الموقع" لتحديد موقعك على الهاتف ورسم المسار نحو الكلية.</p>
-      </section>
-
-      <section class="card">
-        <h2>رصيد الأمان وعقد السائق</h2>
-        <p class="muted">يظهر للسائق قبل التوقيع: يُخصم 1,000 دج من رصيد الأمان عند التأخر وتُوزّع على الطلبة.</p>
-        <div class="deposit-box">
-          <div class="deposit-row">
-            <span>رصيد الأمان الحالي:</span>
-            <strong id="depositAmt">5,000 دج</strong>
+        <div class="field">
+          <span class="field-label">الفترة الدراسية</span>
+          <div class="slot-row" id="slot-row">
+            <button type="button" class="chip-btn selected" data-slot="صباحي (08:00 - 12:30)">صباحي 08:00–12:30</button>
+            <button type="button" class="chip-btn" data-slot="مسائي (12:30 - 17:00)">مسائي 12:30–17:00</button>
+            <button type="button" class="chip-btn" data-slot="يوم كامل (08:00 - 17:00)">يوم كامل 08:00–17:00</button>
           </div>
-          <div class="meter"><div class="meter-bar" id="depositBar"></div></div>
-          <p class="muted small" id="depositNote">0 تأخيرات مسجلة هذا الشهر.</p>
         </div>
-        <div class="actions two">
-          <button type="button" class="btn btn-green" id="delayBtn">محاكاة تأخير (-1,000 دج)</button>
-          <button type="button" class="btn btn-ghost" id="resetBtn">إعادة الضبط (5,000 دج)</button>
+
+        <div class="summary-box">
+          <div class="summary-row"><span>المجموعة:</span><strong id="st-group">4/4 طلبة • صباحي (08:00 - 12:30)</strong></div>
+          <div class="summary-row"><span>حصة الزبون (÷ 4):</span><strong id="st-share">5,500 دج / شهر</strong></div>
         </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head-flex">
+          <h3>الخريطة، إذن الموقع، والوصول للوجهة</h3>
+          <span class="status-pill" id="gps-badge">GPS غير مفعّل</span>
+        </div>
+
+        <div id="map" class="map-box"></div>
+
+        <div class="actions-wrap">
+          <button type="button" class="btn btn-primary" id="gps-btn">طلب إذن الموقع (GPS)</button>
+          <a class="btn btn-green" id="gmaps-dir-btn" href="https://www.google.com/maps/dir/?api=1&destination=36.7538,2.9875&travelmode=driving" target="_blank" rel="noopener noreferrer">الوصول للوجهة في خرائط جوجل</a>
+          <button type="button" class="btn btn-ghost" id="share-parent-btn">مشاركة المسار مع الولي</button>
+        </div>
+
+        <p class="note-box" id="student-note">اضغط "طلب إذن الموقع" لتحديد موقعك الحالي ثم افتح التوجيه في خرائط جوجل للوصول إلى الكلية.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 3. واجهة السائق ==================== -->
+  <div id="driver-screen" class="screen">
+    <header class="app-header">
+      <div>
+        <span class="role-tag">واجهة السائق</span>
+        <h2 id="driver-welcome">مرحباً بك أيها السائق</h2>
+      </div>
+      <button type="button" class="btn btn-sm btn-ghost logout-btn">تسجيل الخروج</button>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h3>العقد الشهري وبند رصيد الأمان</h3>
+        <p class="muted">
+          يظهر هذا البند قبل توقيع العقد: يلتزم السائق بالوصول في الوقت المحدد للمجموعة (4 طلبة)، وفي حال التأخر يُخصم <strong>1,000 دج</strong> من رصيد الأمان وتُوزّع على الطلبة (250 دج لكل طالب).
+        </p>
+
+        <div class="deposit-card">
+          <div class="deposit-top">
+            <span>رصيد الأمان الحالي:</span>
+            <strong id="driver-deposit">5,000 دج</strong>
+          </div>
+          <div class="meter"><div class="meter-fill" id="driver-meter"></div></div>
+          <p class="muted small" id="driver-deposit-text">0 تأخيرات مسجلة هذا الشهر.</p>
+        </div>
+
+        <div class="actions-wrap">
+          <button type="button" class="btn btn-green" id="driver-delay-btn">محاكاة تأخير (-1,000 دج للطلبة)</button>
+          <button type="button" class="btn btn-ghost" id="driver-reset-btn">إعادة ضبط رصيد الأمان (5,000 دج)</button>
+        </div>
+
+        <p class="note-box" id="driver-note">العقد نشط: رصيد الأمان كامل ولم يتم تسجيل أي اقتطاع لصالح الطلبة.</p>
       </section>
     </main>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="map.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
-;
-    }
-
-    .btn-forest { background: var(--forest); color: #ffffff; }
-    .btn-mint { background: var(--mint); color: #ffffff; }
-    .btn-outline { background: #ffffff; color: var(--ink); border-color: var(--line); }
-    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
-
-    .status-note {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--mint-soft);
-      color: var(--forest);
-      line-height: 1.5;
-    }
-
-    .status-note.warn {
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-
-    .status-note.err {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    /* شريط التنقل السفلي الثابت مثل الصورة */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 430px;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 8px 4px 10px;
-      z-index: 40;
-    }
-
-    .nav-item {
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 10.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .nav-item span.ico {
-      font-size: 17px;
-      line-height: 1;
-    }
-
-    .nav-item.is-active {
-      color: var(--forest);
-      font-weight: 800;
-    }
-
-    .meter-track {
-      height: 10px;
-      background: #e5e7eb;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
-
-    .meter-fill {
-      height: 100%;
-      background: var(--mint);
-      transition: width 0.25s ease;
-    }
-
-    .msg-item {
-      border-bottom: 1px solid var(--line);
-      padding: 10px 0;
-      font-size: 12.5px;
-    }
-
-    .msg-item:last-child {
-      border-bottom: none;
-    }
-  </style>
-</head>
-<body>
-  <div class="phone">
-    <!-- رأس ثابت بهوية StuDrive -->
-    <header class="top-bar">
-      <div class="user-greet">
-        <div class="avatar">SD</div>
-        <div>
-          <div class="greet-sub">مرحباً بك في StuDrive،</div>
-          <div class="greet-name">طالب الجزائر 3 👋</div>
-        </div>
-      </div>
-      <button type="button" class="bell-btn" id="notifBtn" aria-label="الإشعارات">
-        🔔
-        <span class="bell-dot"></span>
-      </button>
-    </header>
-
-    <!-- الشاشة 1: الرئيسية (مطابقة لروح الصورة) -->
-    <section id="tab-home" class="screen is-active">
-      <div class="wallet-card">
-        <div>
-          <div class="wallet-label">رصيد الاشتراك الشهري (بعد الخصم)</div>
-          <div class="wallet-balance">
-            <span id="walletAmount">5,000 دج</span>
-            <button type="button" class="eye-btn" id="toggleBalanceBtn" aria-label="إظهار أو إخفاء الرصيد">👁</button>
-          </div>
-        </div>
-        <button type="button" class="topup-btn" id="applyDiscountTopBtn">+ خصم مجموعة</button>
-      </div>
-
-      <button type="button" class="quick-banner" id="openSlotBanner">
-        <div>
-          <strong>اختر فترتك الدراسية الآن</strong>
-          <span id="activeSlotText">صباحي (08:00 - 12:30) • 4 طلبة من نفس البلدية</span>
-        </div>
-        <div class="quick-pills">تغيير ◀</div>
-      </button>
-
-      <h2 class="section-heading">ما الذي تحتاجه اليوم؟</h2>
-
-      <div class="services-grid">
-        <!-- بطاقة 1: صباحي -->
-        <button type="button" class="service-card card-mint is-selected" data-slot="صباحي (08:00 - 12:30)" data-gtype="مختلطة">
-          <div class="service-visual">
-            <svg width="78" height="54" viewBox="0 0 84 56" fill="none" aria-hidden="true">
-              <rect x="10" y="22" width="64" height="18" rx="7" fill="#0f3d2e" />
-              <path d="M20 22L28 11H54L64 22H20Z" fill="#10b981" />
-              <circle cx="24" cy="42" r="7" fill="#111827" />
-              <circle cx="24" cy="42" r="3" fill="#ffffff" />
-              <circle cx="60" cy="42" r="7" fill="#111827" />
-              <circle cx="60" cy="42" r="3" fill="#ffffff" />
-            </svg>
-          </div>
-          <div>
-            <div class="service-title">الفترة الصباحية</div>
-            <div class="service-sub">08:00 – 12:30 • 4 طلبة</div>
-            <div class="service-footer">
-              <span class="service-tag">مجموعة منفصلة</span>
-              <span class="circle-go">←</span>
-            </div>
-          </div>
-        </button>
-
-        <!-- بطاقة 2: مسائي -->
-        <button type="button" class="service-card card-sand" data-slot="مسائي (12:30 - 17:00)" data-gtype="مختلطة">
-          <div class="service-visual">
-            <svg width="78" height="54" viewBox="0 0 84 56" fill="none" aria-hidden="true">
-              <rect x="12" y="24" width="60" height="15" rx="7" fill="#b45309" />
-              <path d="M24 24L31 14H52L60 24H24Z" fill="#f59e0b" />
-              <circle cx="26" cy="41" r="6.5" fill="#111827" />
-              <circle cx="58" cy="41" r="6.5" fill="#111827" />
-            </svg>
-          </div>
-          <div>
-            <div class="service-title">الفترة المسائية</div>
-            <div class="service-sub">12:30 – 17:00 • 4 طلبة</div>
-            <div class="service-footer">
-              <span class="service-tag">مجموعة منفصلة</span>
-              <span class="circle-go">←</span>
-            </div>
-          </div>
-        </button>
-
-        <!-- بطاقة 3: يوم كامل -->
-        <button type="button" class="service-card card-rose" data-slot="يوم كامل (08:00 - 17:00)" data-gtype="مختلطة">
-          <div class="service-visual">
-            <svg width="78" height="54" viewBox="0 0 84 56" fill="none" aria-hidden="true">
-              <rect x="8" y="18" width="68" height="22" rx="7" fill="#be123c" />
-              <rect x="18" y="23" width="12" height="8" rx="2" fill="#ffe4e6" />
+ />
               <rect x="35" y="23" width="12" height="8" rx="2" fill="#ffe4e6" />
               <rect x="52" y="23" width="12" height="8" rx="2" fill="#ffe4e6" />
               <circle cx="24" cy="42" r="6.5" fill="#111827" />
