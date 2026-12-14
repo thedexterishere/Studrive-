@@ -54,13 +54,13 @@
 
     if (selectedRole === "student") {
       studentWelcome.textContent = displayName
-        ? `مرحباً بك يا ${displayName} (زبون)`
+        ? `مرحباً بك يا ${displayName}`
         : "مرحباً بك أيها الزبون";
       showScreen("student-screen");
       setTimeout(() => map.invalidateSize(), 120);
     } else {
       driverWelcome.textContent = displayName
-        ? `مرحباً بك يا ${displayName} (سائق)`
+        ? `مرحباً بك يا ${displayName}`
         : "مرحباً بك أيها السائق";
       showScreen("driver-screen");
     }
@@ -72,7 +72,6 @@
     });
   });
 
-  // ==================== منطق واجهة الزبون والخريطة ====================
   const campusEl = document.getElementById("campus");
   const muniEl = document.getElementById("muni");
   const stGroupEl = document.getElementById("st-group");
@@ -183,7 +182,6 @@
     studentNoteEl.textContent = "تم تجهيز رابط تتبع الرحلة مع رمز التحقق لمشاركته مع الولي.";
   });
 
-  // ==================== منطق واجهة السائق ====================
   const driverDepositEl = document.getElementById("driver-deposit");
   const driverMeterEl = document.getElementById("driver-meter");
   const driverDepositTextEl = document.getElementById("driver-deposit-text");
