@@ -24,9 +24,9 @@ body {
 }
 
 .container {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 16px 40px;
 }
 
 .topbar {
@@ -41,7 +41,8 @@ body {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
+  padding-bottom: 0;
 }
 
 .brand {
@@ -70,7 +71,31 @@ body {
 .brand p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+}
+
+.view-tabs {
+  display: inline-flex;
+  background: var(--soft);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  gap: 4px;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .controls-bar {
@@ -118,7 +143,6 @@ select {
   display: grid;
   grid-template-columns: 1.45fr 1fr;
   gap: 20px;
-  padding-bottom: 40px;
 }
 
 .side-stack {
@@ -204,6 +228,23 @@ select {
   font-weight: 700;
 }
 
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: var(--soft);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-weight: 600;
+}
+
+.btn-link:hover {
+  background: #ecfdf5;
+}
+
 .squad-box {
   margin-top: 18px;
   padding: 14px;
@@ -272,6 +313,50 @@ select {
   font-size: 1.05rem;
 }
 
+.geo-hint {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.geo-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.route-metrics {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.route-metrics strong {
+  color: var(--primary);
+}
+
+.map-canvas {
+  width: 100%;
+  height: 240px;
+  margin-top: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  z-index: 1;
+}
+
 .security-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -300,8 +385,139 @@ select {
   font-weight: 600;
 }
 
-@media (max-width: 860px) {
-  .main-grid, .form-grid, .member-list {
+/* قسم عرض المستثمرين */
+.pitch-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pitch-hero h2 {
+  margin: 10px 0 8px;
+  font-size: 1.35rem;
+}
+
+.pitch-hero p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 78ch;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.kpi-label {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.kpi-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 4px 0;
+}
+
+.kpi-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.pitch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.slide-num {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.slide-card h3 {
+  margin: 6px 0 8px;
+  font-size: 1.08rem;
+}
+
+.slide-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.revenue-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.92rem;
+}
+
+.revenue-table th,
+.revenue-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 8px;
+  text-align: right;
+}
+
+.revenue-table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.revenue-highlight {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.roadmap-card {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.roadmap-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.roadmap-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.roadmap-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .main-grid, .form-grid, .member-list, .kpi-grid, .pitch-grid, .roadmap-grid {
     grid-template-columns: 1fr;
   }
 }
