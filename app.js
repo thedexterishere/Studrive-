@@ -1,45 +1,88 @@
 (function () {
-  const STORAGE_KEY = "studrive_state_v1";
+  var STORAGE_KEY = "studrive_state_v2";
 
-  const MUNI_CENTERS = {
+  var MUNI_CENTERS = {
     "باب الزوار": { lat: 36.7169, lng: 3.1806 },
     "القبة": { lat: 36.7236, lng: 3.0889 },
     "بئر مراد رايس": { lat: 36.7428, lng: 3.0506 },
     "الشراقة": { lat: 36.7586, lng: 2.9614 }
   };
 
-  const defaultState = {
-    requests: [],
-    driverProfile: null,
-    driverDeposit: 5000
-  };
+  function createInitialState() {
+    return {
+      requests: [],
+      driverProfile: null,
+      driverDeposit: 5000
+    };
+  }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return structuredClone(defaultState);
-      const parsed = JSON.parse(raw);
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createInitialState();
+      var parsed = JSON.parse(raw);
       return {
         requests: Array.isArray(parsed.requests) ? parsed.requests : [],
         driverProfile: parsed.driverProfile || null,
         driverDeposit: typeof parsed.driverDeposit === "number" ? parsed.driverDeposit : 5000
       };
-    } catch {
-      return structuredClone(defaultState);
+    } catch (e) {
+      return createInitialState();
     }
   }
 
-  let state = loadState();
-  let currentRole = "student";
-  let currentUserLabel = "";
-  let draftCoords = null;
+  var state = loadState();
+  var currentRole = "student";
+  var currentUserLabel = "";
+  var draftCoords = null;
 
   function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  // ==================== الخريطة ====================
+  var map = null;
+  var gmapsLinkEl = document.getElementById("student-gmaps-link");
+
+  try {
+    if (window.L && document.getElementById("student-map")) {
+      map = L.map("student-map").setView([36.7538, 2.9875], 12);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(map);
+    }
+  } catch (e) {
+    map = null;
+  }
+
+  function syncStudentMap(originCoords, destCoords) {
+    var oLat = originCoords ? originCoords.lat : 36.7169;
+    var oLng = originCoords ? originCoords.lng : 3.1806;
+    var dLat = destCoords ? destCoords.lat : 36.7538;
+    var dLng = destCoords ? destCoords.lng : 2.9875;
+
+    if (map) {
+      map.setView([(oLat + dLat) / 2, (oLng + dLng) / 2], 12);
+    }
+    if (gmapsLinkEl) {
+      gmapsLinkEl.href =
+        "https://www.google.com/maps/dir/?api=1&origin=" +
+        oLat +
+        "," +
+        oLng +
+        "&destination=" +
+        dLat +
+        "," +
+        dLng +
+        "&travelmode=driving";
+    }
   }
 
   // ==================== الشاشات والتسجيل ====================
-  const screens = {
+  var screens = {
     auth: document.getElementById("auth-screen"),
     student: document.getElementById("student-screen"),
     driver: document.getElementById("driver-screen"),
@@ -47,11 +90,20 @@
   };
 
   function switchScreen(name) {
-    Object.values(screens).forEach((s) => s.classList.remove("active"));
-    screens[name].classList.add("active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    Object.keys(screens).forEach(function (k) {
+      if (screens[k]) screens[k].classList.remove("active");
+    });
+    if (screens[name]) screens[name].classList.add("active");
+    window.scrollTo(0, 0);
+
     if (name === "student") {
-      setTimeout(() => map.invalidateSize(), 120);
+      if (map) {
+        setTimeout(function () {
+          try {
+            map.invalidateSize();
+          } catch (e) {}
+        }, 150);
+      }
       renderStudentView();
     } else if (name === "driver") {
       renderDriverView();
@@ -60,214 +112,208 @@
     }
   }
 
-  const modeTabs = document.querySelectorAll(".mode-tab");
-  const roleBtns = document.querySelectorAll(".role-btn");
-  const authNameWrap = document.getElementById("auth-name-wrap");
-  const authSubmit = document.getElementById("auth-submit");
-  const authForm = document.getElementById("auth-form");
+  var modeTabs = document.querySelectorAll(".mode-tab");
+  var roleBtns = document.querySelectorAll(".role-btn");
+  var authNameWrap = document.getElementById("auth-name-wrap");
+  var authSubmit = document.getElementById("auth-submit");
+  var authForm = document.getElementById("auth-form");
 
-  modeTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      modeTabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-      authNameWrap.style.display = tab.dataset.mode === "register" ? "block" : "none";
+  for (var i = 0; i < modeTabs.length; i++) {
+    modeTabs[i].addEventListener("click", function () {
+      for (var m = 0; m < modeTabs.length; m++) {
+        modeTabs[m].classList.remove("active");
+      }
+      this.classList.add("active");
+      authNameWrap.style.display = this.getAttribute("data-mode") === "register" ? "block" : "none";
     });
-  });
+  }
 
-  roleBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      roleBtns.forEach((b) => b.classList.remove("selected"));
-      btn.classList.add("selected");
-      currentRole = btn.dataset.role;
+  for (var r = 0; r < roleBtns.length; r++) {
+    roleBtns[r].addEventListener("click", function () {
+      for (var b = 0; b < roleBtns.length; b++) {
+        roleBtns[b].classList.remove("selected");
+      }
+      this.classList.add("selected");
+      currentRole = this.getAttribute("data-role");
       authSubmit.textContent = currentRole === "student" ? "دخول كزبون" : "دخول كسائق";
     });
-  });
+  }
 
-  authForm.addEventListener("submit", (e) => {
+  authForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    const typedName = document.getElementById("auth-fullname").value.trim();
-    const contact = document.getElementById("auth-contact").value.trim();
+    var typedName = document.getElementById("auth-fullname").value.trim();
+    var contact = document.getElementById("auth-contact").value.trim();
     currentUserLabel = typedName || contact;
 
     if (currentRole === "student") {
-      document.getElementById("student-title").textContent = `مرحباً بك يا ${currentUserLabel}`;
+      document.getElementById("student-title").textContent = "مرحباً بك يا " + currentUserLabel;
       switchScreen("student");
     } else {
-      document.getElementById("driver-title").textContent = `مرحباً بك يا ${currentUserLabel}`;
+      document.getElementById("driver-title").textContent = "مرحباً بك يا " + currentUserLabel;
       switchScreen("driver");
     }
   });
 
-  document.querySelectorAll(".logout-btn").forEach((btn) => {
-    btn.addEventListener("click", () => switchScreen("auth"));
-  });
+  var logoutBtns = document.querySelectorAll(".logout-btn");
+  for (var l = 0; l < logoutBtns.length; l++) {
+    logoutBtns[l].addEventListener("click", function () {
+      switchScreen("auth");
+    });
+  }
 
-  document.getElementById("open-admin-btn").addEventListener("click", () => {
+  document.getElementById("open-admin-btn").addEventListener("click", function () {
     switchScreen("admin");
   });
 
   // ==================== تجميع كل 4 طلبة متقاربين في البلدية ====================
   function distanceKm(a, b) {
-    const toRad = (deg) => (deg * Math.PI) / 180;
-    const R = 6371;
-    const dLat = toRad(b.lat - a.lat);
-    const dLng = toRad(b.lng - a.lng);
-    const x =
+    var toRad = function (deg) {
+      return (deg * Math.PI) / 180;
+    };
+    var R = 6371;
+    var dLat = toRad(b.lat - a.lat);
+    var dLng = toRad(b.lng - a.lng);
+    var x =
       Math.sin(dLat / 2) * Math.sin(dLat / 2) +
       Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
     return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
   }
 
   function clusterMunicipalityRequests(muniRequests) {
-    const remaining = [...muniRequests];
-    const fullGroups = [];
-    let groupIndex = 1;
+    var remaining = muniRequests.slice();
+    var fullGroups = [];
+    var groupIndex = 1;
 
     while (remaining.length >= 4) {
-      const anchor = remaining.shift();
-      remaining.sort((r1, r2) => distanceKm(anchor.coords, r1.coords) - distanceKm(anchor.coords, r2.coords));
-      const groupMembers = [anchor, ...remaining.splice(0, 3)];
-      const groupId = `${muniRequests[0].muni}-G${groupIndex++}`;
+      var anchor = remaining.shift();
+      remaining.sort(function (r1, r2) {
+        return distanceKm(anchor.coords, r1.coords) - distanceKm(anchor.coords, r2.coords);
+      });
+      var groupMembers = [anchor].concat(remaining.splice(0, 3));
+      var groupId = muniRequests[0].muni + "-G" + groupIndex++;
 
-      const acceptedOffer = groupMembers.find((m) => m.offerPrice)?.offerPrice || null;
-      const confirmedCount = groupMembers.filter((m) => m.confirmed).length;
+      var acceptedOffer = null;
+      for (var g = 0; g < groupMembers.length; g++) {
+        if (groupMembers[g].offerPrice) {
+          acceptedOffer = groupMembers[g].offerPrice;
+          break;
+        }
+      }
 
       fullGroups.push({
         id: groupId,
         muni: anchor.muni,
         members: groupMembers,
-        offerPrice: acceptedOffer,
-        confirmedCount
+        offerPrice: acceptedOffer
       });
     }
 
-    return { fullGroups, waiting: remaining };
+    return { fullGroups: fullGroups, waiting: remaining };
   }
 
   function buildAllClusters() {
-    const byMuni = {};
-    state.requests.forEach((req) => {
+    var byMuni = {};
+    for (var i = 0; i < state.requests.length; i++) {
+      var req = state.requests[i];
       if (!byMuni[req.muni]) byMuni[req.muni] = [];
       byMuni[req.muni].push(req);
-    });
+    }
 
-    const result = {};
-    Object.keys(byMuni).forEach((muni) => {
+    var result = {};
+    Object.keys(byMuni).forEach(function (muni) {
       result[muni] = clusterMunicipalityRequests(byMuni[muni]);
     });
     return result;
   }
 
-  // ==================== الخريطة ====================
-  const map = L.map("student-map").setView([36.7538, 2.9875], 12);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution: "&copy; OpenStreetMap"
-  }).addTo(map);
-
-  const gmapsLinkEl = document.getElementById("student-gmaps-link");
-
-  function syncStudentMap(originCoords, destCoords) {
-    const oLat = originCoords ? originCoords.lat : 36.7169;
-    const oLng = originCoords ? originCoords.lng : 3.1806;
-    const dLat = destCoords ? destCoords.lat : 36.7538;
-    const dLng = destCoords ? destCoords.lng : 2.9875;
-
-    map.setView([(oLat + dLat) / 2, (oLng + dLng) / 2], 12);
-    gmapsLinkEl.href =
-      `https://www.google.com/maps/dir/?api=1&origin=${oLat},${oLng}&destination=${dLat},${dLng}&travelmode=driving`;
-  }
-
   // ==================== واجهة الزبون ====================
-  const requestForm = document.getElementById("group-request-form");
-  const openReqBtn = document.getElementById("open-request-form-btn");
-  const cancelReqBtn = document.getElementById("cancel-request-btn");
-  const stGpsBtn = document.getElementById("st-gps-btn");
-  const stCoordsLabel = document.getElementById("st-coords-label");
-  const stUniSelect = document.getElementById("st-uni");
-  const stMuniSelect = document.getElementById("st-muni");
+  var requestForm = document.getElementById("group-request-form");
+  var openReqBtn = document.getElementById("open-request-form-btn");
+  var cancelReqBtn = document.getElementById("cancel-request-btn");
+  var stGpsBtn = document.getElementById("st-gps-btn");
+  var stCoordsLabel = document.getElementById("st-coords-label");
+  var stUniSelect = document.getElementById("st-uni");
+  var stMuniSelect = document.getElementById("st-muni");
 
-  openReqBtn.addEventListener("click", () => {
-    const show = requestForm.style.display === "none";
-    requestForm.style.display = show ? "block" : "none";
-    if (currentUserLabel && !document.getElementById("st-fullname").value) {
+  openReqBtn.addEventListener("click", function () {
+    var isHidden = requestForm.style.display === "none" || requestForm.style.display === "";
+    requestForm.style.display = isHidden ? "block" : "none";
+    if (isHidden && currentUserLabel && !document.getElementById("st-fullname").value) {
       document.getElementById("st-fullname").value = currentUserLabel;
     }
   });
 
-  cancelReqBtn.addEventListener("click", () => {
+  cancelReqBtn.addEventListener("click", function () {
     requestForm.style.display = "none";
   });
 
-  stGpsBtn.addEventListener("click", () => {
+  stGpsBtn.addEventListener("click", function () {
     if (!navigator.geolocation) {
       stCoordsLabel.textContent = "المتصفح لا يدعم GPS";
       return;
     }
     stCoordsLabel.textContent = "جارٍ طلب إذن الموقع...";
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
+      function (pos) {
         draftCoords = {
           lat: Number(pos.coords.latitude.toFixed(6)),
           lng: Number(pos.coords.longitude.toFixed(6))
         };
-        stCoordsLabel.textContent = `تم تحديد موقعك: (${draftCoords.lat}, ${draftCoords.lng})`;
-        const uOpt = stUniSelect.options[stUniSelect.selectedIndex];
+        stCoordsLabel.textContent = "تم تحديد موقعك: (" + draftCoords.lat + ", " + draftCoords.lng + ")";
+        var uOpt = stUniSelect.options[stUniSelect.selectedIndex];
         syncStudentMap(draftCoords, {
-          lat: parseFloat(uOpt.dataset.destLat),
-          lng: parseFloat(uOpt.dataset.destLng)
+          lat: parseFloat(uOpt.getAttribute("data-dest-lat")),
+          lng: parseFloat(uOpt.getAttribute("data-dest-lng"))
         });
       },
-      () => {
+      function () {
         stCoordsLabel.textContent = "لم يتم منح إذن الموقع؛ سيُستخدم موقع البلدية.";
       },
       { enableHighAccuracy: true, timeout: 10000 }
     );
   });
 
-  stUniSelect.addEventListener("change", () => {
-    const uOpt = stUniSelect.options[stUniSelect.selectedIndex];
+  stUniSelect.addEventListener("change", function () {
+    var uOpt = stUniSelect.options[stUniSelect.selectedIndex];
     syncStudentMap(draftCoords, {
-      lat: parseFloat(uOpt.dataset.destLat),
-      lng: parseFloat(uOpt.dataset.destLng)
+      lat: parseFloat(uOpt.getAttribute("data-dest-lat")),
+      lng: parseFloat(uOpt.getAttribute("data-dest-lng"))
     });
   });
 
-  requestForm.addEventListener("submit", (e) => {
+  requestForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    const fullname = document.getElementById("st-fullname").value.trim();
-    const phone = document.getElementById("st-phone").value.trim();
-    const muni = stMuniSelect.value;
-    const uni = stUniSelect.value;
-    const uOpt = stUniSelect.options[stUniSelect.selectedIndex];
-    const destCoords = {
-      lat: parseFloat(uOpt.dataset.destLat),
-      lng: parseFloat(uOpt.dataset.destLng)
+    var fullname = document.getElementById("st-fullname").value.trim();
+    var phone = document.getElementById("st-phone").value.trim();
+    var muni = stMuniSelect.value;
+    var uni = stUniSelect.value;
+    var uOpt = stUniSelect.options[stUniSelect.selectedIndex];
+    var destCoords = {
+      lat: parseFloat(uOpt.getAttribute("data-dest-lat")),
+      lng: parseFloat(uOpt.getAttribute("data-dest-lng"))
     };
 
-    const center = MUNI_CENTERS[muni] || { lat: 36.7538, lng: 2.9875 };
-    const coords = draftCoords || {
+    var center = MUNI_CENTERS[muni] || { lat: 36.7538, lng: 2.9875 };
+    var coords = draftCoords || {
       lat: Number((center.lat + (Math.random() - 0.5) * 0.012).toFixed(6)),
       lng: Number((center.lng + (Math.random() - 0.5) * 0.012).toFixed(6))
     };
 
-    const newReq = {
+    state.requests.push({
       id: "REQ-" + Date.now() + "-" + Math.floor(Math.random() * 100),
-      fullname,
-      phone,
-      muni,
-      uni,
-      coords,
-      destCoords,
+      fullname: fullname,
+      phone: phone,
+      muni: muni,
+      uni: uni,
+      coords: coords,
+      destCoords: destCoords,
       offerPrice: null,
       confirmed: false
-    };
+    });
 
-    state.requests.push(newReq);
     saveState();
-
     draftCoords = null;
-    stCoordsLabel.textContent = "تم حفظ الطلب ضمن البلدية — بانتظار اكتمال 4 طلبة متقاربين.";
+    stCoordsLabel.textContent = "تم حفظ الطلب في البلدية — بانتظار اكتمال 4 طلبة متقاربين.";
     requestForm.style.display = "none";
     requestForm.reset();
 
@@ -276,19 +322,282 @@
   });
 
   function renderStudentView() {
-    const clusters = buildAllClusters();
-    const groupsContainer = document.getElementById("student-groups-list");
-    const notifContainer = document.getElementById("student-notifications-list");
+    var clusters = buildAllClusters();
+    var groupsContainer = document.getElementById("student-groups-list");
+    var notifContainer = document.getElementById("student-notifications-list");
 
-    const munis = Object.keys(clusters);
+    var munis = Object.keys(clusters);
     if (!munis.length) {
       groupsContainer.innerHTML = '<p class="muted">لا توجد طلبات مسجلة بعد. اضغط على زر "طلب مجموعة" لإضافة طلب.</p>';
       notifContainer.innerHTML = '<p class="muted">لا توجد إشعارات جديدة حالياً.</p>';
       return;
     }
 
-    let groupsHtml = "";
-    let notifsHtml = "";
+    var groupsHtml = "";
+    var notifsHtml = "";
+
+    munis.forEach(function (muni) {
+      var data = clusters[muni];
+      data.fullGroups.forEach(function (grp) {
+        var chips = grp.members
+          .map(function (m) {
+            return '<span class="member-chip">' + escapeHtml(m.fullname) + " (" + escapeHtml(m.uni) + ")</span>";
+          })
+          .join("");
+
+        groupsHtml +=
+          '<div class="group-card">' +
+          "<strong>مجموعة مكتملة (4/4) — " +
+          escapeHtml(muni) +
+          "</strong>" +
+          '<div class="member-chips">' +
+          chips +
+          "</div>" +
+          '<p class="muted small">' +
+          (grp.offerPrice
+            ? "العرض الشهري للمجموعة: <strong>" +
+              Number(grp.offerPrice).toLocaleString("en-US") +
+              " دج</strong> (" +
+              Math.round(grp.offerPrice / 4).toLocaleString("en-US") +
+              " دج / طالب)"
+            : "بانتظار قبول سائق وتحديد السعر الشهري.") +
+          "</p>" +
+          "</div>";
+
+        if (grp.offerPrice) {
+          var monthlyShare = Math.round(grp.offerPrice / 4).toLocaleString("en-US");
+          var allConfirmed = grp.members.every(function (m) {
+            return m.confirmed;
+          });
+          notifsHtml +=
+            '<div class="notif-card">' +
+            "<strong>إشعار تكوّن المجموعة وتوفر السائق (" +
+            escapeHtml(muni) +
+            ")</strong>" +
+            '<p class="muted small">تكونت المجموعة من 4 طلبة متقاربين وحدد السائق الاشتراك الشهري بـ <strong>' +
+            monthlyShare +
+            " دج / شهر</strong> لكل طالب. هل تؤكد الدخول إلى هذه المجموعة وتأكيد الاشتراك الشهري؟</p>" +
+            '<div class="actions-row">' +
+            '<button type="button" class="btn btn-green btn-sm" onclick="window.__confirmGroup(\'' +
+            escapeJs(grp.id) +
+            "')\">" +
+            (allConfirmed ? "تم تأكيد الدخول والاشتراك ✓" : "تأكيد الدخول وتأكيد الاشتراك الشهري") +
+            "</button>" +
+            "</div>" +
+            "</div>";
+        }
+      });
+
+      if (data.waiting.length) {
+        var waitNames = data.waiting
+          .map(function (w) {
+            return escapeHtml(w.fullname);
+          })
+          .join("، ");
+        groupsHtml +=
+          '<div class="group-card">' +
+          "<strong>قائمة الانتظار في " +
+          escapeHtml(muni) +
+          " (" +
+          data.waiting.length +
+          "/4)</strong>" +
+          '<p class="muted small">الطلبة المنتظرون: ' +
+          waitNames +
+          " — سيتم ضم كل 4 متقاربين تلقائياً عند اكتمال العدد.</p>" +
+          "</div>";
+      }
+    });
+
+    groupsContainer.innerHTML = groupsHtml;
+    notifContainer.innerHTML =
+      notifsHtml ||
+      '<p class="muted">طلبك مسجل في المجموعة؛ سيصلك إشعار هنا لتأكيد الدخول والاشتراك الشهري فور قبول سائق وتحديد السعر.</p>';
+  }
+
+  window.__confirmGroup = function (groupId) {
+    var clusters = buildAllClusters();
+    Object.keys(clusters).forEach(function (muni) {
+      clusters[muni].fullGroups.forEach(function (grp) {
+        if (grp.id === groupId) {
+          grp.members.forEach(function (m) {
+            for (var i = 0; i < state.requests.length; i++) {
+              if (state.requests[i].id === m.id) {
+                state.requests[i].confirmed = true;
+              }
+            }
+          });
+        }
+      });
+    });
+    saveState();
+    renderStudentView();
+  };
+
+  // ==================== واجهة السائق ====================
+  var driverRegForm = document.getElementById("driver-reg-form");
+  var driverRegCard = document.getElementById("driver-reg-card");
+  var driverActiveCard = document.getElementById("driver-active-card");
+  var drMuniSelect = document.getElementById("dr-muni-select");
+
+  function readFileAsDataUrl(file) {
+    return new Promise(function (resolve) {
+      if (!file || !window.FileReader) return resolve("");
+      var reader = new FileReader();
+      reader.onload = function () {
+        resolve(reader.result);
+      };
+      reader.onerror = function () {
+        resolve("");
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  driverRegForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var fullname = document.getElementById("dr-fullname").value.trim();
+    var phone = document.getElementById("dr-phone").value.trim();
+    var model = document.getElementById("dr-model").value.trim();
+    var year = document.getElementById("dr-year").value.trim();
+    var vin = document.getElementById("dr-vin").value.trim();
+    var fileInput = document.getElementById("dr-carte-grise");
+    var file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+
+    readFileAsDataUrl(file).then(function (imgData) {
+      state.driverProfile = {
+        fullname: fullname,
+        phone: phone,
+        model: model,
+        year: year,
+        vin: vin,
+        carteGriseImg: imgData,
+        status: "pending"
+      };
+      saveState();
+      renderDriverView();
+    });
+  });
+
+  function renderDriverView() {
+    if (!state.driverProfile) {
+      driverRegCard.style.display = "block";
+      driverActiveCard.style.display = "none";
+      return;
+    }
+
+    driverRegCard.style.display = "none";
+    driverActiveCard.style.display = "block";
+
+    var badge = document.getElementById("driver-approval-badge");
+    var desc = document.getElementById("driver-status-desc");
+    var matchingArea = document.getElementById("driver-matching-area");
+
+    badge.className = "status-badge";
+    if (state.driverProfile.status === "pending") {
+      badge.textContent = "في انتظار قبول الإدارة";
+      desc.textContent =
+        "تم إرسال ملف السائق (" +
+        state.driverProfile.fullname +
+        ')؛ يمكنك فتح "لوحة الإدارة" من شاشة الدخول لقبول الحساب.';
+      matchingArea.style.display = "none";
+    } else if (state.driverProfile.status === "rejected") {
+      badge.textContent = "مرفوض من الإدارة";
+      badge.className = "status-badge rejected";
+      desc.textContent = "تم رفض طلب التسجيل من طرف الإدارة.";
+      matchingArea.style.display = "none";
+    } else {
+      badge.textContent = "مقبول ✓";
+      badge.className = "status-badge approved";
+      desc.textContent =
+        "تم قبول حسابك (" +
+        state.driverProfile.fullname +
+        " — " +
+        state.driverProfile.model +
+        " " +
+        state.driverProfile.year +
+        "). اختر البلدية لاستعراض المجموعات ووضع عرضك الشهري.";
+      matchingArea.style.display = "block";
+      renderDriverGroupsForMuni();
+    }
+
+    document.getElementById("dr-deposit-val").textContent =
+      Number(state.driverDeposit).toLocaleString("en-US") + " دج";
+  }
+
+  function renderDriverGroupsForMuni() {
+    var muni = drMuniSelect.value;
+    var clusters = buildAllClusters();
+    var muniData = clusters[muni] || { fullGroups: [], waiting: [] };
+    var listEl = document.getElementById("driver-groups-list");
+
+    if (!muniData.fullGroups.length) {
+      listEl.innerHTML =
+        '<p class="muted small">لا توجد مجموعات مكتملة (4/4) في ' +
+        escapeHtml(muni) +
+        " حالياً (المنتظرون: " +
+        muniData.waiting.length +
+        ").</p>";
+      return;
+    }
+
+    listEl.innerHTML = muniData.fullGroups
+      .map(function (grp) {
+        var names = grp.members
+          .map(function (m) {
+            return escapeHtml(m.fullname) + " (" + escapeHtml(m.uni) + ")";
+          })
+          .join(" • ");
+        var inputId = "offer-" + grp.id;
+        var defaultOffer = grp.offerPrice || 20000;
+        return (
+          '<div class="group-card">' +
+          "<strong>مجموعة " +
+          escapeHtml(grp.id) +
+          " (4 طلبة متقاربين)</strong>" +
+          '<p class="muted small">' +
+          names +
+          "</p>" +
+          '<div class="offer-row">' +
+          '<input type="number" id="' +
+          escapeHtml(inputId) +
+          '" value="' +
+          defaultOffer +
+          '" min="4000" step="500" placeholder="السعر الشهري (دج)" />' +
+          '<button type="button" class="btn btn-green btn-sm" onclick="window.__sendOffer(\'' +
+          escapeJs(grp.id) +
+          "', '" +
+          escapeJs(inputId) +
+          "')\">إرسال العرض للطلبة</button>" +
+          "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+  }
+
+  drMuniSelect.addEventListener("change", renderDriverGroupsForMuni);
+
+  window.__sendOffer = function (groupId, inputId) {
+    var val = parseInt(document.getElementById(inputId).value, 10);
+    if (!val || val <= 0) return;
+
+    var clusters = buildAllClusters();
+    Object.keys(clusters).forEach(function (muni) {
+      clusters[muni].fullGroups.forEach(function (grp) {
+        if (grp.id === groupId) {
+          grp.members.forEach(function (m) {
+            for (var i = 0; i < state.requests.length; i++) {
+              if (state.requests[i].id === m.id) {
+                state.requests[i].offerPrice = val;
+                state.requests[i].confirmed = false;
+              }
+            }
+          });
+        }
+      });
+    });
+
+    st notifsHtml = "";
 
     munis.forEach((muni) => {
       const { fullGroups, waiting } = clusters[muni];
