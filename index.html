@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studrive — عرض تفاعلي للنقل الطلابي الذكي (جامعة الجزائر 3)</title>
+  <title>Studrive — عرض تفاعلي وملف مستثمرين (جامعة الجزائر 3)</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -16,6 +16,11 @@
           <p>تنقل طلابي ذكي ومنظّم — الجزائر العاصمة</p>
         </div>
       </div>
+
+      <nav class="view-tabs" aria-label="أقسام العرض">
+        <button id="tabDemo" class="tab-btn active" type="button">العرض التفاعلي (Demo)</button>
+        <button id="tabPitch" class="tab-btn" type="button">عرض المستثمرين (Pitch Deck)</button>
+      </nav>
 
       <div class="controls-bar">
         <select id="campusSelect" aria-label="اختيار الحرم الجامعي">
@@ -31,96 +36,113 @@
     </div>
   </header>
 
-  <main class="container main-grid">
-    <!-- العمود الأيمن: المطابقة الرباعية والتشغيل اليومي -->
-    <section class="card">
-      <div class="card-header">
-        <h2>محرك المطابقة الرباعية</h2>
-        <span id="roleBadge" class="pill">وضع الطالب</span>
-      </div>
-
-      <form id="matchForm" class="form-grid">
-        <div class="field">
-          <label for="communeSelect">البلدية</label>
-          <select id="communeSelect"></select>
+  <main class="container">
+    <!-- قسم العرض التفاعلي -->
+    <section id="demoSection" class="main-grid">
+      <section class="card">
+        <div class="card-header">
+          <h2>محرك المطابقة الرباعية</h2>
+          <span id="roleBadge" class="pill">وضع الطالب</span>
         </div>
 
-        <div class="field">
-          <label for="timeSelect">توقيت الحصة</label>
-          <select id="timeSelect">
-            <option value="07:30">07:30 صباحاً</option>
-            <option value="09:00">09:00 صباحاً</option>
-            <option value="13:00">13:00 زوالاً</option>
-            <option value="17:00">17:00 مساءً (عودة)</option>
-          </select>
+        <form id="matchForm" class="form-grid">
+          <div class="field">
+            <label for="communeSelect">البلدية</label>
+            <select id="communeSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="timeSelect">توقيت الحصة</label>
+            <select id="timeSelect">
+              <option value="07:30">07:30 صباحاً</option>
+              <option value="09:00">09:00 صباحاً</option>
+              <option value="13:00">13:00 زوالاً</option>
+              <option value="17:00">17:00 مساءً (عودة)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="genderSelect">جنس المجموعة</label>
+            <select id="genderSelect">
+              <option value="إناث">مجموعة إناث</option>
+              <option value="ذكور">مجموعة ذكور</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="planSelect">نوع الاشتراك</label>
+            <select id="planSelect">
+              <option value="monthly">اتفاق شهري</option>
+              <option value="exams">اشتراك فترة الامتحانات</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary full-span">توليد / تحديث المجموعة الرباعية</button>
+        </form>
+
+        <div id="squadContainer" class="squad-box"></div>
+
+        <div class="daily-actions">
+          <h3>التشغيل اليومي والمرونة</h3>
+          <div class="action-row">
+            <button id="btnRotateSeat" class="btn-secondary" type="button">تبديل يومي للمقاعد</button>
+            <button id="btnReportAbsence" class="btn-secondary" type="button">إبلاغ عن غياب (ضمن المهلة)</button>
+            <button id="btnRenewCheck" class="btn-secondary" type="button">فحص نافذة التجديد الشهري</button>
+          </div>
+          <p id="actionFeedback" class="feedback-text"></p>
         </div>
+      </section>
 
-        <div class="field">
-          <label for="genderSelect">جنس المجموعة</label>
-          <select id="genderSelect">
-            <option value="إناث">مجموعة إناث</option>
-            <option value="ذكور">مجموعة ذكور</option>
-          </select>
-        </div>
+      <aside class="side-stack">
+        <section class="card">
+          <div class="card-header">
+            <h2>حاسبة الاتفاق المالي</h2>
+            <span class="pill">تقدير تجريبي</span>
+          </div>
+          <div id="pricingSummary" class="pricing-box"></div>
+        </section>
 
-        <div class="field">
-          <label for="planSelect">نوع الاشتراك</label>
-          <select id="planSelect">
-            <option value="monthly">اتفاق شهري</option>
-            <option value="exams">اشتراك فترة الامتحانات</option>
-          </select>
-        </div>
+        <section class="card">
+          <div class="card-header">
+            <h2>منظومة الأمان والانضباط</h2>
+            <span class="pill safe">نشط</span>
+          </div>
 
-        <button type="submit" class="btn-primary full-span">توليد / تحديث المجموعة الرباعية</button>
-      </form>
+          <div class="security-grid">
+            <div>
+              <span class="meta-label">رمز الصعود اليومي</span>
+              <strong id="dailyCode" class="code-value">SD-4829</strong>
+            </div>
+            <div>
+              <span class="meta-label">نقاط الانضباط</span>
+              <strong id="disciplineScore" class="score-value">95 / 100</strong>
+            </div>
+          </div>
 
-      <div id="squadContainer" class="squad-box"></div>
-
-      <div class="daily-actions">
-        <h3>التشغيل اليومي والمرونة</h3>
-        <div class="action-row">
-          <button id="btnRotateSeat" class="btn-secondary" type="button">تبديل يومي للمقاعد</button>
-          <button id="btnReportAbsence" class="btn-secondary" type="button">إبلاغ عن غياب (ضمن المهلة)</button>
-          <button id="btnRenewCheck" class="btn-secondary" type="button">فحص نافذة التجديد الشهري</button>
-        </div>
-        <p id="actionFeedback" class="feedback-text"></p>
-      </div>
+          <div class="security-actions">
+            <button id="btnShareLink" class="btn-secondary" type="button">نسخ رابط تتبع الرحلة</button>
+            <button id="btnSos" class="btn-sos" type="button">زر طوارئ SOS</button>
+          </div>
+          <p id="securityAlert" class="alert-text" role="status"></p>
+        </section>
+      </aside>
     </section>
 
-    <!-- العمود الأيسر: التسعير، الأمان، والانضباط -->
-    <aside class="side-stack">
-      <section class="card">
-        <div class="card-header">
-          <h2>حاسبة الاتفاق المالي</h2>
-          <span class="pill">تقدير تجريبي</span>
-        </div>
-        <div id="pricingSummary" class="pricing-box"></div>
-      </section>
+    <!-- قسم عرض المستثمرين (Pitch Deck) -->
+    <section id="pitchSection" class="pitch-layout hidden">
+      <div class="card pitch-hero">
+        <span class="pill safe">ملخص المؤسسة الناشئة — Studrive</span>
+        <h2>تنظيم تنقل طلبة جامعة الجزائر 3 عبر مجموعات رباعية آمنة ومنضبطة</h2>
+        <p>
+          نحوّل التنقل اليومي بين بلديات الجزائر العاصمة وحرمي <strong>دالي إبراهيم</strong> و<strong>بن عكنون</strong>
+          من عشوائية المواعيد وتقلب التسعير إلى اتفاقات منتظمة، مطابقة حسب الجنس والتوقيت، وأدوات أمان مدمجة.
+        </p>
+      </div>
 
-      <section class="card">
-        <div class="card-header">
-          <h2>منظومة الأمان والانضباط</h2>
-          <span class="pill safe">نشط</span>
-        </div>
+      <div id="kpiGrid" class="kpi-grid"></div>
 
-        <div class="security-grid">
-          <div>
-            <span class="meta-label">رمز الصعود اليومي</span>
-            <strong id="dailyCode" class="code-value">SD-4829</strong>
-          </div>
-          <div>
-            <span class="meta-label">نقاط الانضباط</span>
-            <strong id="disciplineScore" class="score-value">95 / 100</strong>
-          </div>
-        </div>
-
-        <div class="security-actions">
-          <button id="btnShareLink" class="btn-secondary" type="button">نسخ رابط تتبع الرحلة</button>
-          <button id="btnSos" class="btn-sos" type="button">زر طوارئ SOS</button>
-        </div>
-        <p id="securityAlert" class="alert-text" role="status"></p>
-      </section>
-    </aside>
+      <div id="pitchSlides" class="pitch-grid"></div>
+    </section>
   </main>
 
   <script src="data/mock-data.js"></script>
