@@ -2,473 +2,93 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StuDrive — النقل الجامعي الذكي</title>
-  <style>
-    :root {
-      --bg: #f4f6f8;
-      --surface: #ffffff;
-      --ink: #111827;
-      --muted: #6b7280;
-      --line: #e5e7eb;
-      --forest: #0f3d2e;
-      --forest-2: #165b44;
-      --mint: #10b981;
-      --mint-soft: #e7f6ee;
-      --cream-card: #f5f2e8;
-      --sky-card: #eef4ff;
-      --rose-card: #fdf2f4;
-      --sand-card: #faf5eb;
-      --danger: #b91c1c;
-      --danger-soft: #fef2f2;
-      --amber: #b45309;
-      --amber-soft: #fffbeb;
-    }
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">SD</span>
+        <div>
+          <h1>StuDrive</h1>
+          <p>جامعة الجزائر 3 • دالي إبراهيم وبن عكنون</p>
+        </div>
+      </div>
+      <span class="pill">4 طلبة / مجموعة</span>
+    </header>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: rgba(16, 185, 129, 0.18);
-    }
+    <main class="container">
+      <section class="card">
+        <h2>إعداد الرحلة والاشتراك</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="campus">الفرع الجامعي</label>
+            <select id="campus">
+              <option value="dely" data-lat="36.7538" data-lng="2.9875" data-name="جامعة الجزائر 3 — دالي إبراهيم">كلية دالي إبراهيم</option>
+              <option value="benaknoun" data-lat="36.7689" data-lng="3.0056" data-name="جامعة الجزائر 3 — بن عكنون">كلية بن عكنون</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="muni">البلدية والاشتراك الشهري</label>
+            <select id="muni">
+              <option value="باب الزوار" data-lat="36.7169" data-lng="3.1806" data-cost="22000">باب الزوار (22,000 دج)</option>
+              <option value="القبة" data-lat="36.7236" data-lng="3.0889" data-cost="18000">القبة (18,000 دج)</option>
+              <option value="بئر مراد رايس" data-lat="36.7428" data-lng="3.0506" data-cost="16000">بئر مراد رايس (16,000 دج)</option>
+              <option value="الشراقة" data-lat="36.7586" data-lng="2.9614" data-cost="14000">الشراقة (14,000 دج)</option>
+            </select>
+          </div>
+        </div>
 
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: #dfe4ea;
-      color: var(--ink);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
+        <div class="summary">
+          <div><span>المسار والفترة:</span><strong id="routeSummary">باب الزوار ◀ دالي إبراهيم (08:00 - 12:30)</strong></div>
+          <div><span>حصة الطالب (÷ 4):</span><strong id="shareSummary">5,500 دج / شهر</strong></div>
+        </div>
+      </section>
 
-    .phone {
-      width: 100%;
-      max-width: 430px;
-      min-height: 100vh;
-      background: var(--bg);
-      position: relative;
-      padding-bottom: 84px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
-    }
+      <section class="card">
+        <div class="card-top">
+          <h2>الخريطة وتحديد الموقع والوجهة</h2>
+          <span class="tag-live" id="gpsState">GPS بانتظار الإذن</span>
+        </div>
 
-    /* رأس الصفحة والتحية */
-    .top-bar {
-      background: var(--surface);
-      padding: 16px 18px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #f0f2f5;
-    }
+        <div id="map" class="map-view" aria-label="خريطة المسار والوجهة"></div>
 
-    .user-greet {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="askGpsBtn">طلب إذن الموقع (GPS)</button>
+          <a class="btn btn-green" id="gmapsLink" href="https://www.google.com/maps/dir/?api=1&destination=36.7538,2.9875&travelmode=driving" target="_blank" rel="noopener noreferrer">الوصول للوجهة في خرائط جوجل</a>
+          <button type="button" class="btn btn-ghost" id="parentShareBtn">مشاركة المسار مع الولي</button>
+        </div>
 
-    .avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--forest);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+        <p class="status-line" id="statusMsg">اضغط "طلب إذن الموقع" لتحديد موقعك على الهاتف ورسم المسار نحو الكلية.</p>
+      </section>
 
-    .greet-sub {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.25;
-    }
+      <section class="card">
+        <h2>رصيد الأمان وعقد السائق</h2>
+        <p class="muted">يظهر للسائق قبل التوقيع: يُخصم 1,000 دج من رصيد الأمان عند التأخر وتُوزّع على الطلبة.</p>
+        <div class="deposit-box">
+          <div class="deposit-row">
+            <span>رصيد الأمان الحالي:</span>
+            <strong id="depositAmt">5,000 دج</strong>
+          </div>
+          <div class="meter"><div class="meter-bar" id="depositBar"></div></div>
+          <p class="muted small" id="depositNote">0 تأخيرات مسجلة هذا الشهر.</p>
+        </div>
+        <div class="actions two">
+          <button type="button" class="btn btn-green" id="delayBtn">محاكاة تأخير (-1,000 دج)</button>
+          <button type="button" class="btn btn-ghost" id="resetBtn">إعادة الضبط (5,000 دج)</button>
+        </div>
+      </section>
+    </main>
+  </div>
 
-    .greet-name {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .bell-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 17px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      cursor: pointer;
-    }
-
-    .bell-dot {
-      position: absolute;
-      top: 8px;
-      right: 9px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ef4444;
-    }
-
-    .screen {
-      display: none;
-      padding: 14px 16px 10px;
-    }
-
-    .screen.is-active {
-      display: block;
-    }
-
-    /* بطاقة الرصيد / الاشتراك الداكنة */
-    .wallet-card {
-      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-2) 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 20px rgba(15, 61, 46, 0.22);
-    }
-
-    .wallet-label {
-      font-size: 12px;
-      color: #d1fae5;
-      margin-bottom: 4px;
-    }
-
-    .wallet-balance {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-    }
-
-    .eye-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: none;
-      color: #ffffff;
-      border-radius: 8px;
-      padding: 3px 7px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .topup-btn {
-      background: var(--mint);
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    /* شريط التنقل السريع الطويل */
-    .quick-banner {
-      background: var(--mint-soft);
-      border: 1px solid #ccebd9;
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
-      cursor: pointer;
-      width: 100%;
-      text-align: right;
-      font-family: inherit;
-    }
-
-    .quick-banner strong {
-      display: block;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .quick-banner span {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .quick-arrow {
-      color: var(--forest);
-      font-size: 18px;
-      font-weight: 800;
-    }
-
-    .quick-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--forest);
-      background: #ffffff;
-      padding: 6px 10px;
-      border-radius: 12px;
-      border: 1px solid #ccebd9;
-      flex-shrink: 0;
-    }
-
-    .section-heading {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 12px;
-    }
-
-    /* شبكة البطاقات الأربع مثل الصورة */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .service-card {
-      border-radius: 18px;
-      padding: 14px 12px 12px;
-      border: 1.5px solid transparent;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 152px;
-      cursor: pointer;
-      text-align: right;
-      font-family: inherit;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-
-    .service-card:active {
-      transform: scale(0.98);
-    }
-
-    .service-card.is-selected {
-      border-color: var(--forest);
-      box-shadow: 0 6px 16px rgba(15, 61, 46, 0.12);
-    }
-
-    .card-mint { background: var(--mint-soft); }
-    .card-sand { background: var(--sand-card); }
-    .card-rose { background: var(--rose-card); }
-    .card-sky { background: var(--sky-card); }
-
-    .service-visual {
-      height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 8px;
-    }
-
-    .service-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.25;
-      margin-bottom: 2px;
-    }
-
-    .service-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.3;
-    }
-
-    .service-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 10px;
-    }
-
-    .service-tag {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--forest);
-    }
-
-    .circle-go {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    }
-
-    /* حقل الوجهة السفلي مثل "Where to?" */
-    .where-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 13px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      cursor: pointer;
-      width: 100%;
-      text-align: right;
-      font-family: inherit;
-    }
-
-    .where-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .pin-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #f3f4f6;
-      color: var(--forest);
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .where-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .where-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* لوحة التفاصيل والخريطة */
-    .detail-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 15px;
-      margin-bottom: 14px;
-    }
-
-    .field {
-      margin-bottom: 10px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    select, input[type="text"] {
-      width: 100%;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-      background: #f9fafb;
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .summary-strip {
-      background: #f9fafb;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px;
-      margin: 10px 0;
-      font-size: 12.5px;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-      color: var(--muted);
-    }
-
-    .summary-row:last-child {
-      margin-bottom: 0;
-      border-top: 1px solid var(--line);
-      padding-top: 7px;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--forest);
-    }
-
-    .map-box {
-      width: 100%;
-      height: 210px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      margin: 10px 0;
-      background: #e5e7eb;
-    }
-
-    .map-box iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .btn {
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1.5px solid transparent;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .btn.full {
-      width: 100%;
-      margin-top: 8px;
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>
+;
     }
 
     .btn-forest { background: var(--forest); color: #ffffff; }
