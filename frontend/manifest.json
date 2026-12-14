@@ -1,0 +1,11 @@
+{
+  "name": "Studrive - النقل الطلابي الجامعي",
+  "short_name": "Studrive",
+  "description": "منصة ذكية لتجميع الطلبة من نفس البلدية نحو جامعة الجزائر 3 بعقود شهرية واضحة.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1d4ed8",
+  "lang": "ar",
+  "dir": "rtl"
+}
