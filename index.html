@@ -3,211 +3,289 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StuDrive — النقل الجامعي التشاركي</title>
+  <title>StuDrive — النقل الجامعي</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ==================== 1. شاشة الدخول + LANDING PAGE ==================== -->
+  <!-- ==================== 1. شاشة الدخول والتعريف ==================== -->
   <div id="auth-screen" class="screen active">
-    <header class="auth-header">
+    <header class="top-bar">
       <div class="brand">
         <span class="logo">SD</span>
         <div>
           <h1>StuDrive</h1>
-          <p>النقل الجامعي التشاركي — جامعة الجزائر 3</p>
+          <p>النقل الجامعي التشاركي</p>
         </div>
       </div>
-      <span class="pill">دالي إبراهيم • بن عكنون</span>
+      <span class="pill">مجموعات 4 طلبة</span>
     </header>
 
     <main class="container">
-      <!-- بطاقة تسجيل الدخول أو إنشاء حساب جديد + اختيار الصفة -->
-      <section class="card auth-card">
-        <div class="mode-switch">
-          <button type="button" class="mode-btn active" data-mode="login">تسجيل الدخول</button>
-          <button type="button" class="mode-btn" data-mode="register">حساب جديد</button>
+      <section class="card auth-box">
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" data-mode="login">تسجيل الدخول</button>
+          <button type="button" class="mode-tab" data-mode="register">حساب جديد</button>
         </div>
 
         <form id="auth-form">
           <div class="field">
-            <span class="field-label">اختر صفتك للدخول إلى التطبيق:</span>
-            <div class="role-grid">
-              <button type="button" class="role-option selected" data-role="student">
-                <strong>زبون (طالب)</strong>
-                <small>الانتقال إلى واجهة الزبون</small>
+            <span class="label">اختر الصفة:</span>
+            <div class="role-pick">
+              <button type="button" class="role-btn selected" data-role="student">
+                <strong>زبون</strong>
+                <small>طلب مجموعة وتأكيد الاشتراك</small>
               </button>
-              <button type="button" class="role-option" data-role="driver">
+              <button type="button" class="role-btn" data-role="driver">
                 <strong>سائق</strong>
-                <small>الانتقال إلى واجهة السائق</small>
+                <small>تسجيل المركبة والانضمام للمجموعات</small>
               </button>
             </div>
           </div>
 
-          <div class="field" id="name-field" style="display: none;">
-            <label for="full-name">الاسم الكامل</label>
-            <input type="text" id="full-name" placeholder="مثال: أمين بن علي" />
+          <div class="field" id="auth-name-wrap" style="display: none;">
+            <label for="auth-fullname">الاسم واللقب</label>
+            <input type="text" id="auth-fullname" placeholder="مثال: كريم بوعلام" />
           </div>
 
           <div class="field">
-            <label for="account-input">البريد الإلكتروني أو رقم الهاتف</label>
-            <input type="text" id="account-input" placeholder="student@univ-alger3.dz أو 0550..." required />
+            <label for="auth-contact">رقم الهاتف أو البريد الإلكتروني</label>
+            <input type="text" id="auth-contact" placeholder="0550..." required />
           </div>
 
           <div class="field">
-            <label for="password-input">كلمة المرور</label>
-            <input type="password" id="password-input" placeholder="••••••••" required />
+            <label for="auth-pass">كلمة المرور</label>
+            <input type="password" id="auth-pass" placeholder="••••••••" required />
           </div>
 
-          <button type="submit" class="btn btn-primary full" id="submit-auth-btn">
-            دخول كزبون إلى التطبيق
+          <button type="submit" class="btn btn-primary full" id="auth-submit">
+            دخول كزبون
           </button>
         </form>
       </section>
 
-      <!-- LANDING PAGE تعريفية بالموقع وخصائصه -->
-      <section class="landing">
-        <div class="card hero-landing">
-          <span class="badge">StuDrive</span>
-          <h2>من حيك إلى باب كليتك.. بلا انتظار الكوس وبلا مشي طويل</h2>
-          <p class="lead">
-            خدمة نقل جامعي تشاركي تربط 4 طلبة من نفس البلدية ونفس الفترة الدراسية مع سائق معتمد بعقد شهري ثابت في جامعة الجزائر 3 (دالي إبراهيم وبن عكنون).
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>كيف يعمل StuDrive؟</h3>
-          <div class="steps-grid">
-            <div class="step-box">
-              <strong>1. مجموعات من 4 طلبة</strong>
-              <p>تجميع 4 طلبة من نفس البلدية والكلية ضمن فترات منفصلة: صباحي (08:00–12:30)، مسائي (12:30–17:00)، أو يوم كامل (08:00–17:00).</p>
-            </div>
-            <div class="step-box">
-              <strong>2. نقطة تجمع قريبة</strong>
-              <p>نقطة انطلاق على بعد دقيقتين مشياً لتفادي المشي الطويل والانتظار في المحطات.</p>
-            </div>
-            <div class="step-box">
-              <strong>3. اشتراك شهري مقسّم وخصومات</strong>
-              <p>تقسيم الاشتراك الشهري على 4 طلبة مع خصومات واضحة عند إكمال المجموعة أو تفعيل الرموز.</p>
-            </div>
-            <div class="step-box">
-              <strong>4. التزام ورصيد أمان</strong>
-              <p>عقد السائق يوضح اقتطاع 1,000 دج من رصيد الأمان عند التأخر وتوزيعها على الطلبة.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>أهم الخصائص</h3>
-          <ul class="features-list">
-            <li><strong>فصل الفترات الدراسية:</strong> مجموعات منفصلة للصباح والمساء واليوم الكامل.</li>
-            <li><strong>تحديد الموقع والخرائط:</strong> طلب إذن GPS من الهاتف وفتح التوجيه المباشر في خرائط جوجل.</li>
-            <li><strong>مشاركة المسار مع الولي:</strong> متابعة الرحلة بسهولة مع رمز تحقق عند الصعود.</li>
-            <li><strong>بند الانضباط للسائق:</strong> رصيد أمان وتعويض مباشر للطلبة عند أي تأخير غير مبرر.</li>
-          </ul>
-        </div>
+      <!-- تعريف بالموقع وخصائصه أسفل التسجيل -->
+      <section class="card">
+        <h2>ما هو StuDrive؟</h2>
+        <p class="lead">
+          منصة تربط كل أربعة طلبة من نفس البلدية في مجموعة نقل منظمة نحو الجامعة، مع تحديد نقطة التجمع والموقع الجغرافي، وتقسيم الاشتراك الشهري، ونظام التزام واضح للسائق.
+        </p>
       </section>
+
+      <section class="card">
+        <h3>أهم الخصائص</h3>
+        <ul class="feature-list">
+          <li><strong>تجميع تلقائي حسب القرب:</strong> يضم التطبيق كل 4 طلبة من نفس البلدية المتقاربين في الموقع الجغرافي (وإذا كانوا 8 يقسمهم إلى مجموعتين متقاربتين).</li>
+          <li><strong>خرائط وتحديد الموقع:</strong> يحدد موقع الطالب عبر خرائط GPS ويوجه إلى الوجهة عبر خرائط جوجل.</li>
+          <li><strong>تأكيد المجموعة والاشتراك:</strong> يصل إشعار للطالب عند تكوّن المجموعة وقبول السائق لتأكيد الدخول والاشتراك الشهري.</li>
+          <li><strong>تحقق من السائق ورصيد الأمان:</strong> مراجعة بيانات ووثائق السائق قبل قبوله، مع اقتطاع 1,000 دج من رصيد الأمان عند التأخر وتوزيعها على الطلبة.</li>
+        </ul>
+      </section>
+
+      <div class="admin-footer-link">
+        <button type="button" class="link-btn" id="open-admin-btn">دخول لوحة الإدارة (مراجعة السائقين)</button>
+      </div>
     </main>
   </div>
 
-  <!-- ==================== 2. واجهة الزبون (الطالب) ==================== -->
+  <!-- ==================== 2. واجهة الزبون ==================== -->
   <div id="student-screen" class="screen">
-    <header class="app-header">
+    <header class="top-bar">
       <div>
-        <span class="role-tag">واجهة الزبون</span>
-        <h2 id="student-welcome">مرحباً بك أيها الزبون</h2>
+        <span class="pill">واجهة الزبون</span>
+        <h2 id="student-title">مرحباً بك</h2>
       </div>
-      <button type="button" class="btn btn-sm btn-ghost logout-btn">تسجيل الخروج</button>
+      <button type="button" class="btn btn-light btn-sm logout-btn">خروج</button>
     </header>
 
     <main class="container">
       <section class="card">
-        <h3>إعداد الرحلة والمجموعة (4 طلبة)</h3>
-        <div class="grid-2">
-          <div class="field">
-            <label for="campus">الفرع الجامعي</label>
-            <select id="campus">
-              <option value="dely" data-lat="36.7538" data-lng="2.9875" data-name="جامعة الجزائر 3 — دالي إبراهيم">كلية دالي إبراهيم</option>
-              <option value="benaknoun" data-lat="36.7689" data-lng="3.0056" data-name="جامعة الجزائر 3 — بن عكنون">كلية بن عكنون</option>
-            </select>
+        <div class="request-header">
+          <div>
+            <h3>طلبات المجموعات</h3>
+            <p class="muted">اطلب مجموعة جديدة وسيقوم التطبيق بتجميع كل 4 طلبة متقاربين في نفس البلدية.</p>
           </div>
-          <div class="field">
-            <label for="muni">البلدية والاشتراك الشهري</label>
-            <select id="muni">
-              <option value="باب الزوار" data-lat="36.7169" data-lng="3.1806" data-cost="22000">باب الزوار (22,000 دج)</option>
-              <option value="القبة" data-lat="36.7236" data-lng="3.0889" data-cost="18000">القبة (18,000 دج)</option>
-              <option value="بئر مراد رايس" data-lat="36.7428" data-lng="3.0506" data-cost="16000">بئر مراد رايس (16,000 دج)</option>
-              <option value="الشراقة" data-lat="36.7586" data-lng="2.9614" data-cost="14000">الشراقة (14,000 دج)</option>
-            </select>
-          </div>
+          <button type="button" class="btn btn-green" id="open-request-form-btn">طلب مجموعة</button>
         </div>
 
-        <div class="field">
-          <span class="field-label">الفترة الدراسية</span>
-          <div class="slot-row" id="slot-row">
-            <button type="button" class="chip-btn selected" data-slot="صباحي (08:00 - 12:30)">صباحي 08:00–12:30</button>
-            <button type="button" class="chip-btn" data-slot="مسائي (12:30 - 17:00)">مسائي 12:30–17:00</button>
-            <button type="button" class="chip-btn" data-slot="يوم كامل (08:00 - 17:00)">يوم كامل 08:00–17:00</button>
+        <!-- لائحة إدخال معلومات الطلب -->
+        <form id="group-request-form" class="request-form" style="display: none;">
+          <h4>إدخال معلومات طلب المجموعة</h4>
+          <div class="grid-2">
+            <div class="field">
+              <label for="st-fullname">الاسم واللقب</label>
+              <input type="text" id="st-fullname" required placeholder="مثال: سارة منصور" />
+            </div>
+            <div class="field">
+              <label for="st-phone">رقم الهاتف</label>
+              <input type="tel" id="st-phone" required placeholder="0660..." />
+            </div>
+            <div class="field">
+              <label for="st-muni">البلدية</label>
+              <select id="st-muni">
+                <option value="باب الزوار">باب الزوار</option>
+                <option value="القبة">القبة</option>
+                <option value="بئر مراد رايس">بئر مراد رايس</option>
+                <option value="الشراقة">الشراقة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="st-uni">الجامعة التي تدرس فيها</label>
+              <select id="st-uni" data-dest-lat="36.7538" data-dest-lng="2.9875">
+                <option value="جامعة الجزائر 3 — دالي إبراهيم" data-dest-lat="36.7538" data-dest-lng="2.9875">جامعة الجزائر 3 — دالي إبراهيم</option>
+                <option value="جامعة الجزائر 3 — بن عكنون" data-dest-lat="36.7689" data-dest-lng="3.0056">جامعة الجزائر 3 — بن عكنون</option>
+                <option value="جامعة الجزائر 1 — بن يوسف بن خدة" data-dest-lat="36.7764" data-dest-lng="3.0586">جامعة الجزائر 1</option>
+                <option value="جامعة العلوم والتكنولوجيا هواري بومدين (USTHB)" data-dest-lat="36.7125" data-dest-lng="3.1814">جامعة العلوم والتكنولوجيا (USTHB)</option>
+              </select>
+            </div>
           </div>
-        </div>
 
-        <div class="summary-box">
-          <div class="summary-row"><span>المجموعة:</span><strong id="st-group">4/4 طلبة • صباحي (08:00 - 12:30)</strong></div>
-          <div class="summary-row"><span>حصة الزبون (÷ 4):</span><strong id="st-share">5,500 دج / شهر</strong></div>
+          <div class="field">
+            <span class="label">تحديد موقعك من الخريطة (GPS)</span>
+            <div class="gps-row">
+              <button type="button" class="btn btn-primary btn-sm" id="st-gps-btn">تحديد موقعي الآن (GPS)</button>
+              <span class="coords-text" id="st-coords-label">لم يتم تحديد الموقع بعد (سيُستخدم موقع البلدية افتراضياً)</span>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button type="submit" class="btn btn-green">تأكيد الطلب</button>
+            <button type="button" class="btn btn-light" id="cancel-request-btn">إلغاء</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- إشعار تكوّن المجموعة وقبول السائق -->
+      <section class="card" id="student-notifications-card">
+        <h3>إشعارات المجموعات وتأكيد الاشتراك</h3>
+        <div id="student-notifications-list">
+          <p class="muted">لا توجد إشعارات جديدة حالياً. بعد إرسال طلبك وتكوّن مجموعة من 4 طلبة وقبول سائق لها، سيظهر هنا إشعار لتأكيد الدخول والاشتراك الشهري.</p>
         </div>
       </section>
 
+      <!-- المجموعات المتكونة وقائمة الانتظار في البلدية -->
       <section class="card">
-        <div class="card-head-flex">
-          <h3>الخريطة، إذن الموقع، والوصول للوجهة</h3>
-          <span class="status-pill" id="gps-badge">GPS غير مفعّل</span>
+        <h3>المجموعات وقوائم الانتظار حسب البلدية</h3>
+        <div id="student-groups-list">
+          <p class="muted">لا توجد طلبات مسجلة بعد. اضغط على زر "طلب مجموعة" لإضافة أول طلب.</p>
         </div>
+      </section>
 
-        <div id="map" class="map-box"></div>
-
-        <div class="actions-wrap">
-          <button type="button" class="btn btn-primary" id="gps-btn">طلب إذن الموقع (GPS)</button>
-          <a class="btn btn-green" id="gmaps-dir-btn" href="https://www.google.com/maps/dir/?api=1&destination=36.7538,2.9875&travelmode=driving" target="_blank" rel="noopener noreferrer">الوصول للوجهة في خرائط جوجل</a>
-          <button type="button" class="btn btn-ghost" id="share-parent-btn">مشاركة المسار مع الولي</button>
+      <!-- الخريطة والوصول إلى الوجهة عبر خرائط جوجل -->
+      <section class="card">
+        <div class="card-flex">
+          <h3>الخريطة والوصول إلى الوجهة</h3>
+          <a class="btn btn-green btn-sm" id="student-gmaps-link" href="https://www.google.com/maps/dir/?api=1&destination=36.7538,2.9875&travelmode=driving" target="_blank" rel="noopener noreferrer">الوصول للوجهة في خرائط جوجل</a>
         </div>
-
-        <p class="note-box" id="student-note">اضغط "طلب إذن الموقع" لتحديد موقعك الحالي ثم افتح التوجيه في خرائط جوجل للوصول إلى الكلية.</p>
+        <div id="student-map" class="map-box"></div>
       </section>
     </main>
   </div>
 
   <!-- ==================== 3. واجهة السائق ==================== -->
   <div id="driver-screen" class="screen">
-    <header class="app-header">
+    <header class="top-bar">
       <div>
-        <span class="role-tag">واجهة السائق</span>
-        <h2 id="driver-welcome">مرحباً بك أيها السائق</h2>
+        <span class="pill">واجهة السائق</span>
+        <h2 id="driver-title">مرحباً بك أيها السائق</h2>
       </div>
-      <button type="button" class="btn btn-sm btn-ghost logout-btn">تسجيل الخروج</button>
+      <button type="button" class="btn btn-light btn-sm logout-btn">خروج</button>
+    </header>
+
+    <main class="container">
+      <!-- تسجيل السائق ورفع الكارت غريز -->
+      <section class="card" id="driver-reg-card">
+        <h3>تسجيل حساب سائق جديد وملف المركبة</h3>
+        <p class="muted">أدخل بياناتك وبيانات السيارة وصورة البطاقة الرمادية (Carte Grise) ليتم مراجعتها من طرف الإدارة.</p>
+
+        <form id="driver-reg-form">
+          <div class="grid-2">
+            <div class="field">
+              <label for="dr-fullname">الاسم واللقب</label>
+              <input type="text" id="dr-fullname" required placeholder="مثال: مراد بن صالح" />
+            </div>
+            <div class="field">
+              <label for="dr-phone">رقم الهاتف</label>
+              <input type="tel" id="dr-phone" required placeholder="0555..." />
+            </div>
+            <div class="field">
+              <label for="dr-model">موديل السيارة</label>
+              <input type="text" id="dr-model" required placeholder="مثال: Hyundai Accent / Renault Symbol" />
+            </div>
+            <div class="field">
+              <label for="dr-year">عام الصنع</label>
+              <input type="text" id="dr-year" required placeholder="مثال: 2021" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dr-vin">رقم التعريف للسيارة (VIN / رقم التسجيل)</label>
+            <input type="text" id="dr-vin" required placeholder="أدخل رقم تعريف السيارة" />
+          </div>
+
+          <div class="field">
+            <label for="dr-carte-grise">صورة البطاقة الرمادية (Carte Grise)</label>
+            <input type="file" id="dr-carte-grise" accept="image/*" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary full">إرسال طلب التسجيل وانتظار قبول الإدارة</button>
+        </form>
+      </section>
+
+      <!-- حالة السائق بعد التسجيل واختيار البلدية والمجموعات -->
+      <section class="card" id="driver-active-card" style="display: none;">
+        <div class="card-flex">
+          <h3 id="driver-status-heading">حالة الطلب</h3>
+          <span class="status-badge" id="driver-approval-badge">قيد المراجعة</span>
+        </div>
+        <p class="muted" id="driver-status-desc"></p>
+
+        <div id="driver-matching-area" style="display: none;">
+          <div class="field" style="margin-top: 12px;">
+            <label for="dr-muni-select">اختر البلدية التي ستعمل فيها:</label>
+            <select id="dr-muni-select">
+              <option value="باب الزوار">باب الزوار</option>
+              <option value="القبة">القبة</option>
+              <option value="بئر مراد رايس">بئر مراد رايس</option>
+              <option value="الشراقة">الشراقة</option>
+            </select>
+          </div>
+
+          <h4>المجموعات المتاحة في البلدية المختارة (4 طلبة)</h4>
+          <div id="driver-groups-list"></div>
+
+          <!-- رصيد الأمان وبند التأخير -->
+          <div class="deposit-box">
+            <div class="deposit-row">
+              <span>رصيد الأمان للعقد:</span>
+              <strong id="dr-deposit-val">5,000 دج</strong>
+            </div>
+            <p class="muted small" id="dr-deposit-note">
+              بند العقد: عند التأخر عن الموعد يُخصم 1,000 دج من رصيد الأمان وتُوزّع على الطلبة الأربعة (250 دج لكل طالب).
+            </p>
+            <button type="button" class="btn btn-light btn-sm" id="dr-sim-delay-btn">تجربة خصم تأخير (-1,000 دج)</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== 4. واجهة الإدارة ==================== -->
+  <div id="admin-screen" class="screen">
+    <header class="top-bar">
+      <div>
+        <span class="pill">واجهة الإدارة</span>
+        <h2>مراجعة طلبات السائقين</h2>
+      </div>
+      <button type="button" class="btn btn-light btn-sm logout-btn">عودة</button>
     </header>
 
     <main class="container">
       <section class="card">
-        <h3>العقد الشهري وبند رصيد الأمان</h3>
-        <p class="muted">
-          يظهر هذا البند قبل توقيع العقد: يلتزم السائق بالوصول في الوقت المحدد للمجموعة (4 طلبة)، وفي حال التأخر يُخصم <strong>1,000 دج</strong> من رصيد الأمان وتُوزّع على الطلبة (250 دج لكل طالب).
-        </p>
-
-        <div class="deposit-card">
-          <div class="deposit-top">
-            <span>رصيد الأمان الحالي:</span>
-            <strong id="driver-deposit">5,000 دج</strong>
-          </div>
-          <div class="meter"><div class="meter-fill" id="driver-meter"></div></div>
-          <p class="muted small" id="driver-deposit-text">0 تأخيرات مسجلة هذا الشهر.</p>
+        <h3>ملفات السائقين المقدّمة</h3>
+        <div id="admin-drivers-list">
+          <p class="muted">لا توجد طلبات سائقين حالياً.</p>
         </div>
-
-        <div class="actions-wrap">
-          <button type="button" class="btn btn-green" id="driver-delay-btn">محاكاة تأخير (-1,000 دج للطلبة)</button>
-          <button type="button" class="btn btn-ghost" id="driver-reset-btn">إعادة ضبط رصيد الأمان (5,000 دج)</button>
-        </div>
-
-        <p class="note-box" id="driver-note">العقد نشط: رصيد الأمان كامل ولم يتم تسجيل أي اقتطاع لصالح الطلبة.</p>
       </section>
     </main>
   </div>
