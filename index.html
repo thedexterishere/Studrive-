@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Studrive — عرض تفاعلي وملف مستثمرين (جامعة الجزائر 3)</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -97,9 +102,38 @@
         <section class="card">
           <div class="card-header">
             <h2>حاسبة الاتفاق المالي</h2>
-            <span class="pill">تقدير تجريبي</span>
+            <span class="pill">مرتبط بالمسافة</span>
           </div>
           <div id="pricingSummary" class="pricing-box"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>الموقع وخرائط جوجل</h2>
+            <span id="geoStatusBadge" class="pill">غير مفعّل</span>
+          </div>
+
+          <p class="geo-hint">
+            يتم طلب إذن الموقع من المتصفح عند الضغط على الزر لاحتساب نقطة الانطلاق أو فتح المسار في خرائط جوجل.
+          </p>
+
+          <div class="action-row">
+            <button id="btnLocateMe" class="btn-primary" type="button">تحديد موقع الهاتف</button>
+            <a id="gmapsDirLink" class="btn-link" href="#" target="_blank" rel="noopener noreferrer">
+              فتح المسار في خرائط جوجل
+            </a>
+          </div>
+
+          <div id="geoDetails" class="geo-box">
+            <span><strong>نقطة الانطلاق:</strong> لم يتم تحديد الموقع بعد (يمكن اختيار البلدية يدوياً)</span>
+          </div>
+
+          <div id="routeMetrics" class="route-metrics">
+            <span><strong>المسافة التقديرية:</strong> —</span>
+            <span><strong>مدة الوصول التقريبية:</strong> —</span>
+          </div>
+
+          <div id="mapCanvas" class="map-canvas" aria-label="خريطة تفاعلية لنقطة الانطلاق والوجهة الجامعية"></div>
         </section>
 
         <section class="card">
@@ -142,9 +176,29 @@
       <div id="kpiGrid" class="kpi-grid"></div>
 
       <div id="pitchSlides" class="pitch-grid"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>تقديرات نموذج الإيرادات (محاكاة تشغيلية)</h2>
+          <span class="pill">افتراضات قابلة للتعديل</span>
+        </div>
+        <div id="revenueBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>خارطة الطريق (Roadmap)</h2>
+          <span class="pill safe">مراحل التوسع</span>
+        </div>
+        <div id="roadmapGrid" class="roadmap-grid"></div>
+      </div>
     </section>
   </main>
 
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
   <script src="data/mock-data.js"></script>
   <script src="app.js"></script>
 </body>
