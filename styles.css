@@ -1,9 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap");
+
 :root {
-  --bg: #f1f5f9;
+  --bg: #eef2f6;
   --surface: #ffffff;
   --ink: #0f172a;
   --muted: #475569;
-  --line: #e2e8f0;
+  --line: #dbe2ea;
   --primary: #0f3d2e;
   --primary-soft: #e6f4ef;
   --green: #059669;
@@ -19,19 +21,22 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: rgba(5, 150, 105, 0.16);
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  font-family: "Tajawal", system-ui, -apple-system, Tahoma, Arial, sans-serif;
   background: var(--bg);
   color: var(--ink);
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.75;
+  letter-spacing: 0;
 }
 
 .screen {
   display: none;
   min-height: 100vh;
-  padding-bottom: 40px;
+  padding-bottom: 44px;
 }
 
 .screen.active {
@@ -39,7 +44,7 @@ body {
 }
 
 .container {
-  max-width: 840px;
+  max-width: 820px;
   margin: 0 auto;
   padding: 16px;
 }
@@ -62,13 +67,13 @@ body {
 }
 
 .logo {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   background: #10b981;
   color: #ffffff;
   font-weight: 800;
-  font-size: 16px;
+  font-size: 17px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -78,11 +83,11 @@ body {
 .top-bar h2 {
   font-size: 19px;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .top-bar p {
-  font-size: 12.5px;
+  font-size: 13px;
   color: #d1fae5;
 }
 
@@ -90,9 +95,9 @@ body {
   display: inline-block;
   background: rgba(255, 255, 255, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -100,9 +105,23 @@ body {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 20px;
   margin-bottom: 14px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.card h2,
+.card h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.card h4 {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 10px;
 }
 
 .auth-box {
@@ -117,19 +136,20 @@ body {
   background: #f1f5f9;
   padding: 5px;
   border-radius: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .mode-tab {
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
-  padding: 9px;
+  padding: 10px;
   border: none;
-  border-radius: 9px;
+  border-radius: 10px;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .mode-tab.active {
@@ -138,13 +158,13 @@ body {
 }
 
 .field {
-  margin-bottom: 12px;
+  margin-bottom: 13px;
 }
 
 label,
 .label {
   display: block;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 6px;
@@ -158,13 +178,13 @@ input[type="number"],
 select {
   width: 100%;
   font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--ink);
   background: #f8fafc;
   border: 1.5px solid var(--line);
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 11px 13px;
 }
 
 .role-pick {
@@ -176,22 +196,23 @@ select {
 .role-btn {
   font-family: inherit;
   text-align: right;
-  padding: 12px;
+  padding: 13px;
   border-radius: 12px;
   border: 1.5px solid var(--line);
   background: #f8fafc;
   color: var(--ink);
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .role-btn strong {
   display: block;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 800;
 }
 
 .role-btn small {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -203,9 +224,9 @@ select {
 
 .btn {
   font-family: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 800;
-  padding: 10px 14px;
+  padding: 11px 16px;
   border-radius: 12px;
   border: 1.5px solid transparent;
   cursor: pointer;
@@ -213,6 +234,7 @@ select {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  touch-action: manipulation;
 }
 
 .btn.full {
@@ -221,8 +243,8 @@ select {
 }
 
 .btn.btn-sm {
-  padding: 7px 11px;
-  font-size: 12px;
+  padding: 8px 13px;
+  font-size: 12.5px;
 }
 
 .btn-primary {
@@ -249,23 +271,23 @@ select {
 
 .lead,
 .muted {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--muted);
 }
 
 .muted.small {
-  font-size: 12px;
-  margin-top: 4px;
+  font-size: 12.5px;
+  margin-top: 5px;
 }
 
 .feature-list {
-  padding-right: 18px;
-  font-size: 13.5px;
+  padding-right: 20px;
+  font-size: 14px;
   color: var(--muted);
 }
 
 .feature-list li {
-  margin-bottom: 7px;
+  margin-bottom: 9px;
 }
 
 .feature-list strong {
@@ -274,18 +296,19 @@ select {
 
 .admin-footer-link {
   text-align: center;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .link-btn {
   background: none;
   border: none;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--muted);
   text-decoration: underline;
   cursor: pointer;
+  padding: 6px;
 }
 
 .request-header,
@@ -293,25 +316,19 @@ select {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .request-form {
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid var(--line);
-}
-
-.request-form h4 {
-  font-size: 14.5px;
-  font-weight: 800;
-  margin-bottom: 10px;
 }
 
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 12px;
 }
 
@@ -323,7 +340,7 @@ select {
 }
 
 .coords-text {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--muted);
 }
@@ -332,7 +349,7 @@ select {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .group-card,
@@ -341,7 +358,7 @@ select {
   background: #f8fafc;
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 12px;
+  padding: 13px;
   margin-top: 10px;
 }
 
@@ -349,7 +366,7 @@ select {
 .notif-card strong,
 .admin-driver-card strong {
   display: block;
-  font-size: 13.5px;
+  font-size: 14px;
   margin-bottom: 4px;
 }
 
@@ -363,9 +380,9 @@ select {
 .member-chip {
   background: var(--primary-soft);
   color: var(--primary);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
 }
 
@@ -378,16 +395,16 @@ select {
 }
 
 .offer-row input {
-  max-width: 170px;
+  max-width: 180px;
 }
 
 .map-box {
   width: 100%;
-  height: 250px;
+  height: 260px;
   border-radius: 14px;
   border: 1px solid var(--line);
   overflow: hidden;
-  margin-top: 10px;
+  margin-top: 12px;
   z-index: 1;
 }
 
@@ -396,7 +413,7 @@ select {
   color: var(--amber);
   font-size: 12px;
   font-weight: 800;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
 }
 
@@ -414,14 +431,14 @@ select {
   background: #f8fafc;
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 12px;
+  padding: 13px;
   margin-top: 14px;
 }
 
 .deposit-row {
   display: flex;
   justify-content: space-between;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 800;
 }
 
