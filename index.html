@@ -2,723 +2,183 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>StuDrive | النقل الجامعي الذكي - جامعة الجزائر 3</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #1e3a8a;
-      --primary-light: #3b82f6;
-      --primary-bg: #eff6ff;
-      --accent: #059669;
-      --accent-light: #d1fae5;
-      --warning: #d97706;
-      --warning-bg: #fef3c7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --bg-page: #e2e8f0;
-      --bg-app: #f8fafc;
-      --card: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 16px;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background: var(--bg-page);
-      color: var(--text-main);
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    /* حاوية تحاكي شاشة الهاتف باحترافية على الحاسوب وتملأ الشاشة على الجوال */
-    .app-shell {
-      width: 100%;
-      max-width: 440px;
-      background: var(--bg-app);
-      min-height: 100vh;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* شريط علوي للهوية */
-    .top-header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #fff;
-      padding: 18px 18px 14px;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.25);
-    }
-
-    .brand-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo-icon {
-      width: 38px;
-      height: 38px;
-      background: linear-gradient(135deg, #10b981, #3b82f6);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
-      color: #fff;
-      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.35);
-    }
-
-    .brand-title h1 {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      line-height: 1.1;
-    }
-
-    .brand-title span {
-      font-size: 11px;
-      color: #cbd5e1;
-      display: block;
-    }
-
-    .uni-badge {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    /* مبدل الأدوار للعرض التقديمي */
-    .role-switcher {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: rgba(15, 23, 42, 0.45);
-      padding: 4px;
-      border-radius: 12px;
-      gap: 4px;
-    }
-
-    .role-btn {
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      padding: 8px 4px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .role-btn.active {
-      background: #ffffff;
-      color: var(--primary);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    }
-
-    /* المحتوى الرئيسي */
-    .content {
-      padding: 16px;
-      flex: 1;
-      padding-bottom: 36px;
-    }
-
-    .view-section {
-      display: none;
-      animation: fadeIn 0.28s ease;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 99px;
-    }
-
-    .pill-green { background: var(--accent-light); color: var(--accent); }
-    .pill-blue { background: var(--primary-bg); color: var(--primary); }
-    .pill-amber { background: var(--warning-bg); color: var(--warning); }
-    .pill-red { background: var(--danger-bg); color: var(--danger); }
-
-    /* الحقول والمدخلات */
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    select, input[type="text"] {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      background: #f8fafc;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    select:focus, input:focus {
-      border-color: var(--primary-light);
-      background: #fff;
-    }
-
-    /* أزرار الفترات الزمنية المنفصلة */
-    .slot-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .slot-option {
-      border: 1.5px solid var(--border);
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 8px 4px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .slot-option.selected {
-      border-color: var(--primary);
-      background: var(--primary-bg);
-      color: var(--primary);
-    }
-
-    .slot-option strong {
-      display: block;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .slot-option span {
-      font-size: 10px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* خيار نوع المجموعة */
-    .gender-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .gender-btn {
-      border: 1.5px solid var(--border);
-      background: #f8fafc;
-      padding: 8px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--text-main);
-    }
-
-    .gender-btn.selected {
-      border-color: var(--accent);
-      background: var(--accent-light);
-      color: var(--accent);
-    }
-
-    /* الأزرار الرئيسية */
-    .btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.1s, opacity 0.2s;
-    }
-
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
-    .btn-danger-soft { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
-
-    /* عرض أعضاء المجموعة الأربعة */
-    .members-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .member-box {
-      background: #f1f5f9;
-      border-radius: 12px;
-      padding: 8px 4px;
-      text-align: center;
-      border: 1px solid #e2e8f0;
-    }
-
-    .member-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 4px;
-    }
-
-    .member-box span {
-      font-size: 11px;
-      font-weight: 700;
-      display: block;
-    }
-
-    .member-box small {
-      font-size: 9px;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* تفصيل السعر والخصم */
-    .price-box {
-      background: #f8fafc;
-      border-radius: 12px;
-      padding: 12px;
-      border: 1px dashed #cbd5e1;
-      margin-top: 10px;
-    }
-
-    .price-line {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      margin-bottom: 6px;
-      color: var(--text-muted);
-    }
-
-    .price-line.total {
-      border-top: 1px solid var(--border);
-      padding-top: 8px;
-      margin-top: 6px;
-      margin-bottom: 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .promo-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .promo-row input {
-      flex: 1;
-      padding: 8px 10px;
-      font-size: 12px;
-    }
-
-    .promo-row button {
-      padding: 0 14px;
-      border-radius: 10px;
-      border: none;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    /* بطاقة الرحلة ورمز الصعود */
-    .trip-banner {
-      background: linear-gradient(135deg, #065f46 0%, #059669 100%);
-      color: #fff;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .otp-badge {
-      background: rgba(255, 255, 255, 0.18);
-      padding: 6px 12px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .action-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    /* واجهة السائق ورصيد الأمان */
-    .deposit-meter {
-      background: #f8fafc;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin: 10px 0;
-    }
-
-    .deposit-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .progress-bar {
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.3s ease, background 0.3s ease;
-    }
-
-    .rule-alert {
-      background: var(--warning-bg);
-      border-right: 4px solid var(--warning);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      color: #78350f;
-      line-height: 1.5;
-      margin: 10px 0;
-    }
-
-    /* لوحة الإدارة */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .kpi-card {
-      background: #fff;
-      border-radius: 14px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .kpi-card span {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .kpi-card strong {
-      display: block;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-top: 2px;
-    }
-
-    /* نافذة منبثقة (Modal) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 999;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: #fff;
-      width: 100%;
-      max-width: 380px;
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-      animation: fadeIn 0.2s ease;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 700;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-      transition: transform 0.3s ease;
-      z-index: 1000;
-      white-space: nowrap;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StuDrive — النقل الجامعي الذكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
-<div class="app-shell">
-  <!-- الرأس ومبدل العرض التجريبي -->
-  <header class="top-header">
-    <div class="brand-row">
-      <div class="brand-logo">
-        <div class="logo-icon">SD</div>
-        <div class="brand-title">
-          <h1>StuDrive</h1>
-          <span>النقل الجامعي التشاركي الذكي</span>
-        </div>
-      </div>
-      <div class="uni-badge">جامعة الجزائر 3</div>
-    </div>
-
-    <div class="role-switcher">
-      <button class="role-btn active" onclick="switchRole('student', this)">🎓 واجهة الطالب</button>
-      <button class="role-btn" onclick="switchRole('driver', this)">🚘 واجهة السائق</button>
-      <button class="role-btn" onclick="switchRole('admin', this)">📊 نظرة المشروع</button>
-    </div>
-  </header>
-
-  <main class="content">
-    <!-- ==================== 1. واجهة الطالب ==================== -->
-    <section id="view-student" class="view-section active">
-      
-      <!-- إعداد المسار والجدول -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📍 حدد مسارك وتوقيتك الدراسي</div>
-          <span class="pill pill-blue">مطابقة فورية</span>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">الفرع الجامعي (جامعة الجزائر 3)</label>
-          <select id="campusSelect" onchange="updateStudentSimulation()">
-            <option value="دالي إبراهيم">كلية دالي إبراهيم</option>
-            <option value="بن عكنون">كلية بن عكنون</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">بلدية الانطلاق (نقطة التجمع على بعد دقيقتين مشياً)</label>
-          <select id="municipalitySelect" onchange="updateStudentSimulation()">
-            <option value="باب الزوار" data-price="22000" data-point="محور محطة الترامواي - باب الزوار">باب الزوار (22,000 دج / المجموعة)</option>
-            <option value="القبة" data-price="18000" data-point="ساحة العناصر / المحور الرئيسي - القبة">القبة (18,000 دج / المجموعة)</option>
-            <option value="بئر مراد رايس" data-price="16000" data-point="محور الطريق الوطني - بئر مراد رايس">بئر مراد رايس (16,000 دج / المجموعة)</option>
-            <option value="الشراقة" data-price="14000" data-point="المدخل الرئيسي - الشراقة">الشراقة (14,000 دج / المجموعة)</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">الفترة الزمنية (مجموعات منفصلة تماماً لمنع التأخير)</label>
-          <div class="slot-grid">
-            <div class="slot-option selected" onclick="selectSlot(this, 'الفترة الصباحية (08:00 - 12:30)')">
-              <strong>صباحي</strong>
-              <span>08:00 - 12:30</span>
-            </div>
-            <div class="slot-option" onclick="selectSlot(this, 'الفترة المسائية (12:30 - 17:00)')">
-              <strong>مسائي</strong>
-              <span>12:30 - 17:00</span>
-            </div>
-            <div class="slot-option" onclick="selectSlot(this, 'يوم كامل (08:00 - 17:00)')">
-              <strong>يوم كامل</strong>
-              <span>08:00 - 17:00</span>
-            </div>
+  <div class="frame">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="mark">SD</div>
+          <div>
+            <h1>StuDrive</h1>
+            <p>تنقل جامعي منظم — جامعة الجزائر 3</p>
           </div>
         </div>
-
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label">تفضيل المجموعة</label>
-          <div class="gender-toggle">
-            <button type="button" class="gender-btn selected" onclick="selectGender(this, 'بنات فقط')">👩 مجموعة بنات فقط</button>
-            <button type="button" class="gender-btn" onclick="selectGender(this, 'مجموعة مختلطة')">👥 مجموعة مختلطة</button>
-          </div>
-        </div>
+        <span class="tag">MVP تجريبي</span>
       </div>
 
-      <!-- نتيجة المطابقة الذكية (4 طلبة) -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🤝 مجموعتك المكتملة (4/4)</div>
-          <span class="pill pill-green" id="groupTypeBadge">بنات فقط</span>
-        </div>
+      <nav class="tabs" role="tablist" aria-label="أقسام التطبيق">
+        <button type="button" class="tab is-active" data-view="student">الطالب</button>
+        <button type="button" class="tab" data-view="driver">السائق</button>
+        <button type="button" class="tab" data-view="project">المشروع</button>
+      </nav>
+    </header>
 
-        <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
-          تمت مطابقة 4 طلبة من <strong id="summaryMuni" style="color:var(--text-main);">باب الزوار</strong> نحو <strong id="summaryCampus" style="color:var(--text-main);">دالي إبراهيم</strong> في <strong id="summarySlot" style="color:var(--primary);">الفترة الصباحية (08:00 - 12:30)</strong>.
-        </p>
-
-        <div class="members-row">
-          <div class="member-box">
-            <div class="member-avatar">أنت</div>
-            <span>طالب 1</span>
-            <small>مؤكد ✓</small>
-          </div>
-          <div class="member-box">
-            <div class="member-avatar" style="background:#2563eb;">ط2</div>
-            <span>طالب 2</span>
-            <small>مؤكد ✓</small>
-          </div>
-          <div class="member-box">
-            <div class="member-avatar" style="background:#0d9488;">ط3</div>
-            <span>طالب 3</span>
-            <small>مؤكد ✓</small>
-          </div>
-          <div class="member-box">
-            <div class="member-avatar" style="background:#4f46e5;">ط4</div>
-            <span>طالب 4</span>
-            <small>مؤكد ✓</small>
-          </div>
-        </div>
-
-        <!-- تفصيل السعر ÷ 4 والخصم -->
-        <div class="price-box">
-          <div class="price-line">
-            <span>التكلفة الشهرية الإجمالية للسيارة:</span>
-            <strong id="totalCarPrice">22,000 دج</strong>
-          </div>
-          <div class="price-line">
-            <span>حصتك الأساسية (المبلغ ÷ 4 طلبة):</span>
-            <strong id="baseSharePrice">5,500 دج / شهر</strong>
-          </div>
-          <div class="price-line" style="color: var(--accent);">
-            <span>خصم الانطلاقة / إكمال المجموعة:</span>
-            <strong id="discountAmount">- 500 دج</strong>
-          </div>
-          <div class="price-line total">
-            <span>صافي اشتراكك الشهري:</span>
-            <span style="color: var(--primary);" id="finalSharePrice">5,000 دج</span>
+    <main class="main">
+      <!-- قسم الطالب -->
+      <section id="view-student" class="view is-active">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>إعداد الرحلة والمجموعة</h2>
+            <span class="chip chip-blue">4 طلبة / مجموعة</span>
           </div>
 
-          <div class="promo-row">
-            <input type="text" id="promoInput" value="STUDRIVE15" placeholder="أدخل كود الخصم..." />
-            <button type="button" onclick="applyPromo()">تطبيق الخصم</button>
+          <div class="field">
+            <label for="campus">الفرع الجامعي</label>
+            <select id="campus">
+              <option value="دالي إبراهيم">جامعة الجزائر 3 — دالي إبراهيم</option>
+              <option value="بن عكنون">جامعة الجزائر 3 — بن عكنون</option>
+            </select>
           </div>
-        </div>
-      </div>
 
-      <!-- بطاقة الرحلة المباشرة والأمان -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🛡️ الرحلة اليومية والأمان</div>
-          <span class="pill pill-green">موثق GPS</span>
-        </div>
+          <div class="field">
+            <label for="municipality">البلدية (نقطة تجمع خلال دقيقتين مشياً)</label>
+            <select id="municipality">
+              <option value="باب الزوار" data-cost="22000" data-stop="محور الترامواي — باب الزوار">باب الزوار (22,000 دج للمجموعة)</option>
+              <option value="القبة" data-cost="18000" data-stop="المحور الرئيسي — القبة">القبة (18,000 دج للمجموعة)</option>
+              <option value="بئر مراد رايس" data-cost="16000" data-stop="الطريق الوطني — بئر مراد رايس">بئر مراد رايس (16,000 دج للمجموعة)</option>
+              <option value="الشراقة" data-cost="14000" data-stop="المدخل الرئيسي — الشراقة">الشراقة (14,000 دج للمجموعة)</option>
+            </select>
+          </div>
 
-        <div class="trip-banner">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="font-size:11px; opacity:0.9;">السائق المعتمد: كريم ب. (سيارة مكيفة)</div>
-              <div style="font-size:14px; font-weight:800; margin-top:2px;">نقطة التجمع: <span id="pickupPointText">محور محطة الترامواي</span></div>
-            </div>
-            <div style="text-align:left;">
-              <span style="background:#fff; color:#065f46; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:800;">التزام 99%</span>
+          <div class="field">
+            <span class="label-text">الفترة الدراسية (بدون خلط بين الفترات)</span>
+            <div class="choice-row" id="slotGroup">
+              <button type="button" class="choice is-selected" data-slot="صباحي (08:00 - 12:30)">صباحي<br /><small>08:00–12:30</small></button>
+              <button type="button" class="choice" data-slot="مسائي (12:30 - 17:00)">مسائي<br /><small>12:30–17:00</small></button>
+              <button type="button" class="choice" data-slot="يوم كامل (08:00 - 17:00)">يوم كامل<br /><small>08:00–17:00</small></button>
             </div>
           </div>
 
-          <div class="otp-badge">
-            <span>رمز الصعود الآمن (OTP):</span>
-            <span style="letter-spacing:2px; font-size:15px;">#4829</span>
+          <div class="field">
+            <span class="label-text">نوع المجموعة</span>
+            <div class="choice-row two-col" id="groupTypeRow">
+              <button type="button" class="choice is-selected" data-gtype="بنات فقط">بنات فقط</button>
+              <button type="button" class="choice" data-gtype="مختلطة">مختلطة</button>
+            </div>
           </div>
         </div>
 
-        <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
-          ⏱️ <strong>الوقت الموفَّر يومياً:</strong> ~75 دقيقة مقارنة بطابور الكوس والمشي للمحطة.
+        <div class="panel">
+          <div class="panel-head">
+            <h2>المجموعة والتسعير الشهري</h2>
+            <span class="chip chip-green" id="gtypeBadge">بنات فقط</span>
+          </div>
+
+          <p class="desc" id="matchText">مجموعة 4/4 مكتملة من باب الزوار إلى دالي إبراهيم — صباحي (08:00 - 12:30).</p>
+
+          <div class="roster">
+            <div class="seat"><strong>أنت</strong><span>مؤكد</span></div>
+            <div class="seat"><strong>طالب 2</strong><span>مؤكد</span></div>
+            <div class="seat"><strong>طالب 3</strong><span>مؤكد</span></div>
+            <div class="seat"><strong>طالب 4</strong><span>مؤكد</span></div>
+          </div>
+
+          <div class="bill">
+            <div class="bill-row"><span>إجمالي اشتراك السيارة</span><strong id="carTotal">22,000 دج</strong></div>
+            <div class="bill-row"><span>حصة الطالب (÷ 4)</span><strong id="perStudent">5,500 دج</strong></div>
+            <div class="bill-row accent"><span>خصم الانطلاقة والمجموعة</span><strong id="discountVal">- 500 دج</strong></div>
+            <div class="bill-row total"><span>المبلغ النهائي للطالب</span><strong id="netVal">5,000 دج / شهر</strong></div>
+          </div>
+
+          <div class="promo">
+            <input type="text" id="promoCode" value="STUDRIVE10" placeholder="رمز الخصم" />
+            <button type="button" class="btn btn-green" id="applyPromoBtn">تطبيق</button>
+          </div>
         </div>
 
-        <div class="action-grid">
-          <button type="button" class="btn btn-outline" onclick="openParentModal()">📲 مشاركة المسار مع الولي</button>
-          <button type="button" class="btn btn-primary" oncl
+        <div class="panel">
+          <div class="panel-head">
+            <h2>الرحلة والأمان</h2>
+            <span class="chip chip-green">GPS نشط</span>
+          </div>
+
+          <div class="trip-box">
+            <div class="trip-line"><span>نقطة التجمع:</span><strong id="stopName">محور الترامواي — باب الزوار</strong></div>
+            <div class="trip-line"><span>رمز التحقق (OTP):</span><strong>7394</strong></div>
+            <div class="trip-line"><span>الوقت الموفّر يومياً:</span><strong>~75 دقيقة</strong></div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-light" id="shareGuardianBtn">مشاركة المسار مع الولي</button>
+            <button type="button" class="btn btn-primary" id="arrivedStopBtn">تأكيد وجودي في النقطة</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم السائق -->
+      <section id="view-driver" class="view">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>عقد السائق ورصيد الأمان</h2>
+            <span class="chip chip-blue">موثق</span>
+          </div>
+
+          <p class="desc">
+            يلتزم السائق بالمواعيد المحددة مع مهلة سماح 5 دقائق. أي تأخير غير مبرر يُخصم من رصيد الأمان ويُوزع على الطلبة الأربعة.
+          </p>
+
+          <div class="meter-box">
+            <div class="meter-top">
+              <span>رصيد الأمان الحالي</span>
+              <strong id="depositAmount">5,000 دج</strong>
+            </div>
+            <div class="track">
+              <div class="fill" id="depositFill" style="width: 100%;"></div>
+            </div>
+            <p class="meter-note" id="depositStatus">0 تأخيرات هذا الشهر — مؤهل للحصول على خصم العمولة.</p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-green" id="onTimeBtn">تسجيل وصول في الوقت</button>
+            <button type="button" class="btn btn-danger" id="delayBtn">تسجيل تأخير (-1,000 دج)</button>
+          </div>
+
+          <button type="button" class="btn btn-light full" id="resetDepositBtn">إعادة ضبط رصيد الأمان (5,000 دج)</button>
+        </div>
+      </section>
+
+      <!-- قسم المشروع -->
+      <section id="view-project" class="view">
+        <div class="stats">
+          <div class="stat"><span>الطلبة في التجربة</span><strong>124</strong></div>
+          <div class="stat"><span>مجموعات مكتملة</span><strong>31</strong></div>
+          <div class="stat"><span>نسبة الالتزام</span><strong>98.4%</strong></div>
+          <div class="stat"><span>الفروع المستهدفة</span><strong>2</strong></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>ملخص النموذج للعرض</h2>
+          </div>
+          <ul class="bullets">
+            <li>التركيز على جامعة الجزائر 3 (دالي إبراهيم وبن عكنون) قبل التوسع.</li>
+            <li>فصل الفترات الدراسية بدقة (صباحي، مسائي، يوم كامل).</li>
+            <li>الاعتماد على الخصومات بدلاً من المجانية الكاملة.</li>
+            <li>حوكمة رقمية وتحقّق من الوثائق دون تكاليف مكتب في البداية.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
