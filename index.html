@@ -3,20 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StuDrive — النقل الجامعي التشاركي الذكي | جامعة الجزائر 3</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <title>StuDrive — النقل الجامعي الذكي | جامعة الجزائر 3</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #eef2f7;
       --card: #ffffff;
       --ink: #0f172a;
       --muted: #475569;
-      --line: #e2e8f0;
-      --navy: #0f172a;
-      --blue: #1e40af;
-      --blue-soft: #eff6ff;
+      --line: #dbe3ee;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
       --green: #047857;
       --green-soft: #ecfdf5;
       --amber: #b45309;
@@ -29,73 +26,75 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: rgba(29, 78, 216, 0.2);
     }
 
     body {
-      font-family: "Cairo", sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.7;
-      padding-bottom: 40px;
+      line-height: 1.65;
+      padding-bottom: 44px;
     }
 
-    .container {
-      max-width: 820px;
+    .wrap {
+      max-width: 860px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 14px;
     }
 
-    /* الهيرو والمقدمة */
+    /* الهيرو الاحترافي */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
       color: #ffffff;
-      border-radius: 22px;
-      padding: 24px 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 24px rgba(30, 58, 138, 0.18);
     }
 
-    .hero-top {
+    .hero-bar {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .brand-box {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
       background: #10b981;
       color: #ffffff;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 18px;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .brand-box h1 {
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.2;
+    .brand h1 {
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.15;
     }
 
-    .brand-box p {
-      font-size: 13px;
-      color: #cbd5e1;
+    .brand p {
+      font-size: 12.5px;
+      color: #dbeafe;
     }
 
-    .pill-top {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+    .pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 12px;
@@ -103,83 +102,82 @@
     }
 
     .hero h2 {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
-      margin-bottom: 8px;
-      color: #ffffff;
+      margin-bottom: 6px;
     }
 
-    .hero .lead {
-      font-size: 14px;
+    .hero .sub {
+      font-size: 13.5px;
       color: #e2e8f0;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .hero-metrics {
+    .kpis {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 8px;
     }
 
-    .metric {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 10px;
+    .kpi {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 13px;
+      padding: 10px 8px;
       text-align: center;
     }
 
-    .metric strong {
+    .kpi strong {
       display: block;
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 800;
-      color: #6ee7b7;
+      color: #a7f3d0;
     }
 
-    .metric span {
-      font-size: 11.5px;
-      color: #e2e8f0;
+    .kpi span {
+      font-size: 11px;
+      color: #f1f5f9;
     }
 
-    /* شريط التنقل بين الأقسام */
-    .nav-bar {
+    /* أشرطة التنقل */
+    .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       background: var(--card);
       padding: 8px;
-      border-radius: 16px;
+      border-radius: 15px;
       border: 1px solid var(--line);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       position: sticky;
-      top: 10px;
-      z-index: 20;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      top: 8px;
+      z-index: 30;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
     }
 
-    .nav-btn {
+    .tab-btn {
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
-      padding: 10px 8px;
+      padding: 11px 6px;
       border-radius: 11px;
-      border: none;
-      background: transparent;
+      border: 1.5px solid transparent;
+      background: #f8fafc;
       color: var(--muted);
       cursor: pointer;
-      transition: 0.2s;
+      touch-action: manipulation;
     }
 
-    .nav-btn.active {
-      background: var(--blue);
+    .tab-btn.active {
+      background: var(--primary);
       color: #ffffff;
     }
 
-    .section {
+    .panel-view {
       display: none;
     }
 
-    .section.active {
+    .panel-view.active {
       display: block;
     }
 
@@ -189,10 +187,10 @@
       border-radius: 18px;
       padding: 18px;
       margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
 
-    .card-title-row {
+    .card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -202,32 +200,31 @@
     }
 
     .card h3 {
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 800;
-      color: var(--ink);
     }
 
     .badge {
       font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
     }
 
-    .b-blue { background: var(--blue-soft); color: var(--blue); }
+    .b-blue { background: var(--primary-soft); color: var(--primary); }
     .b-green { background: var(--green-soft); color: var(--green); }
     .b-amber { background: var(--amber-soft); color: var(--amber); }
     .b-red { background: var(--red-soft); color: var(--red); }
 
-    p.body-copy {
-      font-size: 14px;
+    .text {
+      font-size: 13.5px;
       color: var(--muted);
       margin-bottom: 12px;
     }
 
-    .grid-2 {
+    .row-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
       margin-bottom: 12px;
     }
@@ -236,8 +233,8 @@
       display: block;
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--ink);
       margin-bottom: 6px;
+      color: var(--ink);
     }
 
     select, input[type="text"] {
@@ -252,47 +249,48 @@
       color: var(--ink);
     }
 
-    .slot-btns {
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
 
-    .type-btns {
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 14px;
     }
 
-    .opt-btn {
+    .choice {
       font-family: inherit;
-      padding: 10px 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 10px 6px;
       border-radius: 12px;
       border: 1.5px solid var(--line);
       background: #f8fafc;
       color: var(--ink);
-      font-weight: 700;
-      font-size: 12.5px;
       cursor: pointer;
       text-align: center;
+      touch-action: manipulation;
     }
 
-    .opt-btn small {
+    .choice small {
       display: block;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       font-weight: 600;
     }
 
-    .opt-btn.selected {
-      background: var(--blue-soft);
-      border-color: var(--blue);
-      color: var(--blue);
+    .choice.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
-    .summary-box {
+    .box {
       background: #f8fafc;
       border: 1px solid var(--line);
       border-radius: 14px;
@@ -300,112 +298,128 @@
       margin-top: 8px;
     }
 
-    .summary-box h4 {
+    .box h4 {
       font-size: 14.5px;
       font-weight: 800;
       margin-bottom: 6px;
-      color: var(--ink);
     }
 
-    .summary-box p {
-      font-size: 13.5px;
+    .box p {
+      font-size: 13px;
       color: var(--muted);
       margin-bottom: 8px;
     }
 
-    .price-table {
-      border-top: 1px dashed #cbd5e1;
-      padding-top: 10px;
-      margin-top: 8px;
-    }
-
-    .price-row {
+    .calc-line {
       display: flex;
       justify-content: space-between;
       font-size: 13px;
-      margin-bottom: 6px;
       color: var(--muted);
+      margin-bottom: 6px;
     }
 
-    .price-row.final {
+    .calc-line.total {
       border-top: 1px solid var(--line);
       padding-top: 8px;
       margin-top: 6px;
       font-size: 15px;
       font-weight: 800;
-      color: var(--blue);
+      color: var(--primary);
     }
 
-    .promo-box {
+    .promo-row {
       display: flex;
       gap: 8px;
       margin-top: 10px;
+    }
+
+    /* خريطة تفاعلية مدمجة + توجيه Google Maps */
+    .map-frame {
+      width: 100%;
+      height: 240px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 10px 0;
+      background: #e2e8f0;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     .btn {
       font-family: inherit;
       font-size: 13px;
       font-weight: 800;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: 12px;
       border: 1.5px solid transparent;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
     }
 
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-green { background: var(--green); color: #fff; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-green { background: var(--green); color: #ffffff; }
     .btn-red { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
-    .btn-outline { background: #fff; color: var(--ink); border-color: var(--line); }
+    .btn-light { background: #ffffff; color: var(--ink); border-color: var(--line); }
 
-    .action-row {
+    .btn-group {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
-    .feedback-box {
+    .notice {
       margin-top: 12px;
       padding: 12px 14px;
       border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
       background: var(--green-soft);
       border: 1px solid #a7f3d0;
       color: var(--green);
-      font-size: 13px;
-      font-weight: 700;
     }
 
-    .feedback-box.warn {
+    .notice.warn {
       background: var(--amber-soft);
       border-color: #fde68a;
       color: var(--amber);
     }
 
-    .feedback-box.alert {
+    .notice.danger {
       background: var(--red-soft);
       border-color: #fecaca;
       color: var(--red);
     }
 
-    .contract-clause {
+    .clause {
       background: var(--amber-soft);
       border-right: 4px solid var(--amber);
       padding: 12px 14px;
       border-radius: 12px;
       font-size: 13px;
       color: #78350f;
-      margin: 12px 0;
+      margin: 10px 0;
     }
 
-    .meter-wrap {
+    .meter {
       background: #f8fafc;
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 14px;
-      margin: 12px 0;
+      margin: 10px 0;
     }
 
-    .meter-head {
+    .meter-top {
       display: flex;
       justify-content: space-between;
       font-size: 14px;
@@ -413,8 +427,8 @@
       margin-bottom: 8px;
     }
 
-    .bar-bg {
-      height: 12px;
+    .bar {
+      height: 11px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -426,39 +440,247 @@
       transition: width 0.25s ease;
     }
 
-    ul.clean-list {
+    ul.points {
       padding-right: 18px;
       font-size: 13.5px;
       color: var(--muted);
     }
 
-    ul.clean-list li {
+    ul.points li {
       margin-bottom: 8px;
     }
 
-    ul.clean-list strong {
+    ul.points strong {
       color: var(--ink);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- مقدمة المشروع والنصوص التوضيحية -->
+  <div class="wrap">
+    <!-- الهوية والمقدمة -->
     <header class="hero">
-      <div class="hero-top">
-        <div class="brand-box">
-          <div class="brand-badge">SD</div>
+      <div class="hero-bar">
+        <div class="brand">
+          <div class="logo">SD</div>
           <div>
             <h1>StuDrive</h1>
-            <p>منصة نقل جامعي تشاركي منظّم — جامعة الجزائر 3</p>
+            <p>النقل الجامعي التشاركي الذكي — جامعة الجزائر 3</p>
           </div>
         </div>
-        <span class="pill-top">دالي إبراهيم • بن عكنون</span>
+        <span class="pill">دالي إبراهيم • بن عكنون</span>
       </div>
 
       <h2>من حيك إلى باب كليتك.. بلا انتظار الكوس وبلا مشي طويل</h2>
-      <p class="lead">
-        يجمع <strong>StuDrive</strong> أربعة طلبة من نفس البلدية ونفس التوقيت الدراسي في مجموعة شهرية ثابتة مع سائق موثّق، لتفادي طوابير الحافلات والمشي الطويل وتقليص تكلفة التنقل عبر تقسيم السعر والخصومات الذكية، مع نظام صارم يمنع تأخر السائقين.
+      <p class="sub">
+        يجمع <strong>StuDrive</strong> أربعة طلبة من نفس البلدية ونفس التوقيت الدراسي في مجموعة شهرية ثابتة مع سائق موثّق، لتفادي طوابير الحافلات والمشي الطويل وتخفيض الكلفة عبر تقسيم الاشتراك والخصومات الذكية، مع نظام صارم يمنع تأخر السائقين.
+      </p>
+
+      <div class="kpis">
+        <div class="kpi">
+          <strong>4 طلبة</strong>
+          <span>نفس البلدية والفترة</span>
+        </div>
+        <div class="kpi">
+          <strong>دقيقتان</strong>
+          <span>أقصى مشي لنقطة التجمع</span>
+        </div>
+        <div class="kpi">
+          <strong>رصيد أمان</strong>
+          <span>تعويض فوري عند التأخير</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- أزرار التنقل -->
+    <nav class="tabs" id="mainTabs">
+      <button type="button" class="tab-btn active" data-target="student">تجربة الطالب والخرائط</button>
+      <button type="button" class="tab-btn" data-target="driver">عقد السائق والالتزام</button>
+      <button type="button" class="tab-btn" data-target="pitch">عرض المؤسسة الناشئة</button>
+    </nav>
+
+    <!-- 1. قسم الطالب والخرائط -->
+    <section id="view-student" class="panel-view active">
+      <div class="card">
+        <div class="card-head">
+          <h3>إعداد الرحلة، المجموعة، وحساب الاشتراك</h3>
+          <span class="badge b-blue">فترات منفصلة</span>
+        </div>
+        <p class="text">
+          اختر الفرع الجامعي، البلدية، الفترة الزمنية المنفصلة، ونوع المجموعة لترى تطابق الأربعة طلبة وتفاصيل السعر والخصم:
+        </p>
+
+        <div class="row-2">
+          <div>
+            <label for="campus">الفرع الجامعي (جامعة الجزائر 3)</label>
+            <select id="campus">
+              <option value="دالي إبراهيم" data-dest="جامعة الجزائر 3 دالي إبراهيم">كلية دالي إبراهيم</option>
+              <option value="بن عكنون" data-dest="جامعة الجزائر 3 بن عكنون">كلية بن عكنون</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="municipality">البلدية والسعر الشهري للمجموعة</label>
+            <select id="municipality">
+              <option value="باب الزوار" data-total="22000" data-point="محور الترامواي — باب الزوار">باب الزوار — 22,000 دج / شهر</option>
+              <option value="القبة" data-total="18000" data-point="المحور الرئيسي — القبة">القبة — 18,000 دج / شهر</option>
+              <option value="بئر مراد رايس" data-total="16000" data-point="الطريق الوطني — بئر مراد رايس">بئر مراد رايس — 16,000 دج / شهر</option>
+              <option value="الشراقة" data-total="14000" data-point="المدخل الرئيسي — الشراقة">الشراقة — 14,000 دج / شهر</option>
+            </select>
+          </div>
+        </div>
+
+        <label>الفترة الدراسية (بدون خلط بين الفترات)</label>
+        <div class="grid-3" id="slotChoices">
+          <button type="button" class="choice selected" data-slot="صباحي (08:00 - 12:30)">صباحي<small>08:00 - 12:30</small></button>
+          <button type="button" class="choice" data-slot="مسائي (12:30 - 17:00)">مسائي<small>12:30 - 17:00</small></button>
+          <button type="button" class="choice" data-slot="يوم كامل (08:00 - 17:00)">يوم كامل<small>08:00 - 17:00</small></button>
+        </div>
+
+        <label>تفضيل المجموعة</label>
+        <div class="grid-2" id="typeChoices">
+          <button type="button" class="choice selected" data-gtype="مجموعة بنات فقط">مجموعة بنات فقط</button>
+          <button type="button" class="choice" data-gtype="مجموعة مختلطة">مجموعة مختلطة</button>
+        </div>
+
+        <div class="box">
+          <h4 id="groupHeading">مجموعة مكتملة (4/4 طلبة) — مجموعة بنات فقط</h4>
+          <p id="groupDesc">
+            4 طلبة من <strong>باب الزوار</strong> متجهون إلى <strong>دالي إبراهيم</strong> في <strong>صباحي (08:00 - 12:30)</strong>. نقطة التجمع: <strong>محور الترامواي — باب الزوار</strong> (على بعد دقيقتين مشياً).
+          </p>
+
+          <div class="calc-line">
+            <span>التكلفة الشهرية الكاملة للمجموعة:</span>
+            <strong id="carTotal">22,000 دج</strong>
+          </div>
+          <div class="calc-line">
+            <span>حصة الطالب (المبلغ ÷ 4):</span>
+            <strong id="shareRaw">5,500 دج</strong>
+          </div>
+          <div class="calc-line" style="color: var(--green);">
+            <span>الخصم الترويجي / إكمال المجموعة:</span>
+            <strong id="discountShow">- 500 دج</strong>
+          </div>
+          <div class="calc-line total">
+            <span>صافي اشتراك الطالب الشهري:</span>
+            <span id="shareNet">5,000 دج / شهر</span>
+          </div>
+
+          <div class="promo-row">
+            <input type="text" id="promoInput" value="STUDRIVE10" placeholder="أدخل كود الخصم" />
+            <button type="button" class="btn btn-green" id="applyPromoBtn">تطبيق الخصم</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- بطاقة خرائط جوجل وتحديد الموقع للوصول إلى الوجهة -->
+      <div class="card">
+        <div class="card-head">
+          <h3>خريطة الوجهة والوصول عبر خرائط جوجل</h3>
+          <span class="badge b-green">GPS + Google Maps</span>
+        </div>
+        <p class="text">
+          اطلب إذن الموقع من هاتفك لتحديد موقعك الحالي وحساب المسار نحو الكلية، ثم افتح التوجيه المباشر في <strong>خرائط جوجل</strong> للوصول إلى الوجهة:
+        </p>
+
+        <div class="map-frame">
+          <iframe
+            id="mapIframe"
+            title="خريطة الوجهة نحو جامعة الجزائر 3"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%203%20%D8%AF%D8%A7%D9%84%D9%8A%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85&output=embed">
+          </iframe>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="requestGpsBtn">طلب إذن الموقع وتحديد موقعي</button>
+          <a class="btn btn-green" id="gmapsNavLink" href="https://www.google.com/maps/dir/?api=1&destination=%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%203%20%D8%AF%D8%A7%D9%84%D9%8A%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85&travelmode=driving" target="_blank" rel="noopener noreferrer">فتح التوجيه في خرائط جوجل (الوصول للوجهة)</a>
+          <button type="button" class="btn btn-light" id="shareParentBtn">مشاركة المسار مع الولي</button>
+        </div>
+
+        <div id="studentNotice" class="notice">
+          جاهز للانطلاق: رمز التحقق عند الصعود <strong>#5918</strong>. اضغط "طلب إذن الموقع" لتحديد إحداثياتك الحالية على الهاتف.
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. قسم السائق والالتزام -->
+    <section id="view-driver" class="panel-view">
+      <div class="card">
+        <div class="card-head">
+          <h3>عقد السائق، رصيد الأمان، وقانون عدم التأخير</h3>
+          <span class="badge b-amber">يظهر قبل التوقيع</span>
+        </div>
+        <p class="text">
+          لضمان الجدية التامة ومنع التأخير، يطّلع السائق قبل توقيع العقد على اقتطاع <strong>1,000 دج</strong> من رصيد الأمان عن كل تأخير غير مبرر وتوزيعها على الطلبة الأربعة في المجموعة.
+        </p>
+
+        <div class="clause">
+          <strong>بند الالتزام قبل التوقيع:</strong> يلتزم السائق بالوصول إلى نقطة التجمع في الوقت المحدد. عند تسجيل تأخير عن الموعد المحدد، يُخصم <strong>1,000 دج</strong> من رصيد الأمان الخاص بالسائق ويُوزّع على الطلبة المتضررين (250 دج لكل طالب من الأربعة)، ومع نفاد رصيد الأمان يُعلّق العقد ويُحوّل المسار لسائق احتياطي.
+        </div>
+
+        <div class="meter">
+          <div class="meter-top">
+            <span>رصيد الأمان الحالي للسائق:</span>
+            <strong id="depositText" style="color: var(--green);">5,000 دج</strong>
+          </div>
+          <div class="bar">
+            <div class="bar-fill" id="depositBar" style="width: 100%;"></div>
+          </div>
+          <p id="depositInfo" style="font-size: 12.5px; color: var(--muted); margin-top: 8px;">
+            0 تأخيرات مسجلة هذا الشهر — السائق ملتزم ومؤهل لخصم العمولة الشهرية.
+          </p>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-green" id="onTimeBtn">تأكيد الوصول في الوقت</button>
+          <button type="button" class="btn btn-red" id="delayBtn">تسجيل تأخير (-1,000 دج)</button>
+          <button type="button" class="btn btn-light" id="resetDepositBtn">إعادة ضبط رصيد الأمان (5,000 دج)</button>
+        </div>
+
+        <div id="driverNotice" class="notice">
+          العقد سارٍ ومنتظم: رصيد الأمان 5,000 دج ولا توجد اقتطاعات حالياً.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. قسم عرض المؤسسة الناشئة -->
+    <section id="view-pitch" class="panel-view">
+      <div class="card">
+        <div class="card-head">
+          <h3>نموذج المؤسسة الناشئة (StuDrive) للعرض أمام الأساتذة والطلبة</h3>
+          <span class="badge b-green">جاهز للعرض</span>
+        </div>
+        <p class="text">
+          مقترح عملي لجامعة الجزائر 3 (دالي إبراهيم وبن عكنون) يجمع بين البساطة والذكاء والانضباط والجدوى الاقتصادية:
+        </p>
+        <ul class="points">
+          <li><strong>التركيز الجغرافي والزمني:</strong> مجموعات من 4 طلبة من نفس البلدية ونفس الفرع الجامعي ضمن فترات منفصلة (`08:00–12:30`، `12:30–17:00`، `08:00–17:00`).</li>
+          <li><strong>تسعير عادل وخصومات بدون مجانية:</strong> تقسيم الاشتراك الشهري على 4 طلبة مع خصومات لجذب المستخدمين وتحفيز الالتزام.</li>
+          <li><strong>انضباط صارم ورصيد أمان:</strong> اقتطاع 1,000 دج من رصيد الأمان عند التأخير وتوزيعها على الطلبة لتعويض وقتهم.</li>
+          <li><strong>بداية خفيفة بدون كراء مكتب:</strong> تحقق من الوثائق وعقد إلكتروني ومقابلات ميدانية سريعة عند الحاجة قبل التوسع.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var state = {
+        slot: "صباحي (08:00 - 12:30)",
+        gtype: "مجموعة بنات فقط",
+        discount: 500,
+        deposit: 5000,
+        maxDeposit: 5000,
+        userCoords: null
+      };
+
+      function formatAmount(n) {
+        return Number(n).toLocaleString("en-US") + " دج";
+      }
+
+      // تبديل التبويبات الرئيسية
+      var tabButtons = document.querySelectorAll("#maiويل وتقليص تكلفة التنقل عبر تقسيم السعر والخصومات الذكية، مع نظام صارم يمنع تأخر السائقين.
       </p>
 
       <div class="hero-metrics">
